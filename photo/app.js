@@ -88,10 +88,13 @@ let linkLoaded = !hasLink;   // リンクのカードを読み終えたか（リ
 // お客さんのページの設定（演者が本体アプリで選ぶ。2026-10-14）。sound＝シャッター音、review＝保存前の確認画面、
 // soundOnShot＝音を撮るときに鳴らす（false なら保存を押したとき）、soundTap＝「写真」の文字をタップすると音だけ鳴らす
 // （掛け声に合わせて鳴らすため。2026-10-15、本人の希望）
-const pageOptions = { sound: true, review: true, soundOnShot: false, soundTap: false };
-// 試験用：?sound=0 / ?review=0 で上書きできる（リンクの設定より後に読むので、こちらが優先）
+// pro＝演者が Pro か（2026-10-28）。Pro でなければリンクは「お試し」で、保存する写真の右下に小さく印を入れる
+// （無料版でも、自分のスマホでリンクの流れを全部試せる。ただし本番には使えない。買えば同じリンクのまま印が消える）
+const pageOptions = { sound: true, review: true, soundOnShot: false, soundTap: false, pro: false };
+// 試験用：?sound=0 / ?review=0 で上書きできる（リンクの設定より後に読むので、こちらが優先）。
+// pro は上書きさせない（?pro=1 を付けるだけで印が消えてしまう）
 const optionOverrides = {};
-for (const k of Object.keys(pageOptions)) if (params.has(k)) optionOverrides[k] = params.get(k) !== '0';
+for (const k of Object.keys(pageOptions)) if (k !== 'pro' && params.has(k)) optionOverrides[k] = params.get(k) !== '0';
 Object.assign(pageOptions, optionOverrides);
 
 async function rpc(fn, body, signal) {
@@ -399,6 +402,7 @@ async function processPhoto(canvas, isFront, hint = null) {
     // 失敗しても、撮った写真（焼き込めたところまで）は保存できるようにする（お客さんには普通の写真に見える）
     log.push('失敗: ' + err.message);
   }
+  if (!pageOptions.pro) drawTrialMark(canvas);
   // 確認画面は、保存用の JPEG ができるのを待たずに出せるようにする（JPEG を作るのに1秒前後かかり、待ち時間が長かった。
   // 2026-10-14）。JPEG はお客さんが確認画面で写真を見ている間に作る
   shot = canvas;
@@ -419,6 +423,23 @@ async function processPhoto(canvas, isFront, hint = null) {
 }
 
 let shot = null;          // 焼き込み済みの写真（確認画面に出す）
+/** 無料版のリンクで撮った写真の右下に、小さく半透明で「お試し」の印を入れる（理由は pageOptions の pro） */
+function drawTrialMark(canvas) {
+  const ctx = canvas.getContext('2d');
+  const size = Math.round(Math.min(canvas.width, canvas.height) * 0.032);
+  const text = T('MagicPhoto お試し', 'MagicPhoto Trial');
+  ctx.save();
+  ctx.font = `600 ${size}px -apple-system, "Hiragino Sans", sans-serif`;
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'bottom';
+  const x = canvas.width - size, y = canvas.height - size;
+  ctx.shadowColor = 'rgba(0,0,0,0.45)';
+  ctx.shadowBlur = size * 0.4;
+  ctx.fillStyle = 'rgba(255,255,255,0.72)';
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
 let filePromise = null;   // 保存用の JPEG（できたら lastFile に入る）
 
 function showThumbnail(source) {
