@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ライトのテスト</title>
+<style>
+  body{margin:0;background:#121212;color:#eee;font-family:-apple-system,sans-serif;padding:16px}
+  h1{font-size:20px;margin:0 0 12px}
+  video{width:100%;max-height:45vh;background:#000;border-radius:12px;object-fit:cover}
+  .row{display:flex;gap:8px;margin:12px 0}
+  button{flex:1;font-size:17px;font-weight:600;padding:14px;border-radius:12px;border:0;background:#1F96FD;color:#fff}
+  button.sub{background:#2a2a2a}
+  #log{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;background:#1b1b1b;border-radius:12px;padding:12px;color:#ccc}
+  .ok{color:#4cd964}.ng{color:#ff6b6b}
+</style>
+</head>
+<body>
+<h1>ライト（懐中電灯）のテスト</h1>
+<p>MagicPhoto の確認用ページです。①カメラを開く → ②ライトを点ける を押して、背面のライトが点くか見てください。</p>
+<video id="v" playsinline muted autoplay></video>
+<div class="row">
+  <button id="open">① カメラを開く</button>
+</div>
+<div class="row">
+  <button id="on">② ライトを点ける</button>
+  <button id="off" class="sub">消す</button>
+</div>
+<div id="log"></div>
+<script>
+const log = (s, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = s; document.getElementById('log').appendChild(d); };
+let track = null;
+log('端末: ' + navigator.userAgent);
+try { log('torch に対応と申告: ' + !!(navigator.mediaDevices.getSupportedConstraints().torch)); } catch (e) { log('申告の確認でエラー: ' + e); }
+document.getElementById('open').onclick = async () => {
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    document.getElementById('v').srcObject = s;
+    track = s.getVideoTracks()[0];
+    log('カメラ: ' + track.label, 'ok');
+    const caps = track.getCapabilities ? track.getCapabilities() : {};
+    log('このカメラの torch: ' + JSON.stringify(caps.torch));
+  } catch (e) { log('カメラを開けません: ' + e, 'ng'); }
+};
+async function setTorch(v) {
+  if (!track) { log('先に①を押してください', 'ng'); return; }
+  try { await track.applyConstraints({ advanced: [{ torch: v }] }); log('advanced で ' + (v ? '点灯' : '消灯') + ' を指示：エラーなし', 'ok'); }
+  catch (e) { log('advanced で失敗: ' + e, 'ng'); }
+  try { await track.applyConstraints({ torch: v }); log('直接指定で ' + (v ? '点灯' : '消灯') + ' を指示：エラーなし', 'ok'); }
+  catch (e) { log('直接指定で失敗: ' + e, 'ng'); }
+  try { log('getSettings の torch: ' + JSON.stringify(track.getSettings().torch)); } catch (e) {}
+  log('→ 実際にライトは' + (v ? '点きましたか？' : '消えましたか？'));
+}
+document.getElementById('on').onclick = () => setTorch(true);
+document.getElementById('off').onclick = () => setTorch(false);
+</script>
+</body>
+</html>
