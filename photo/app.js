@@ -32,6 +32,7 @@ if (EN) {
   $('thumb').setAttribute('aria-label', 'Last photo');
   $('shutter').setAttribute('aria-label', 'Shutter');
   $('flip').setAttribute('aria-label', 'Switch camera');
+  $('torch').setAttribute('aria-label', 'Light');
 }
 
 // MARK: 裏の処理（worker）とのやりとり
@@ -207,6 +208,7 @@ async function startCamera() {
     video.srcObject = stream;
     await video.play();
     cameraStep = '映像の大きさを待っています';
+    setupTorch();
     clearTimeout(waitTimer);
     $('message').style.display = 'none';
   } catch (err) {
@@ -221,6 +223,31 @@ async function startCamera() {
 document.addEventListener('pointerdown', () => {
   if (video.srcObject && video.paused) video.play().catch(() => {});
 }, { capture: true });
+
+// MARK: ライト（点けっぱなし。2026-11-16）
+// 撮るのは映像の1コマなので、撮る瞬間だけ光るフラッシュは使えない。点けっぱなしなら、撮る前の枠と撮った写真が同じ光の下になる。
+// iPhone の Safari でも点く（iOS 26.6.1 で確認）。点けられないカメラ（内カメラ・古いiOS）ではボタンを出さない。
+// カメラを開き直すと消えるので、開くたびに消えた状態から始める
+let torchOn = false;
+function setupTorch() {
+  const track = stream?.getVideoTracks()[0];
+  const caps = track?.getCapabilities ? track.getCapabilities() : {};
+  torchOn = false;
+  $('torch').classList.remove('on');
+  $('torch').hidden = !caps.torch;
+}
+$('torch').onclick = async () => {
+  const track = stream?.getVideoTracks()[0];
+  if (!track) return;
+  const next = !torchOn;
+  try {
+    await track.applyConstraints({ advanced: [{ torch: next }] });
+    torchOn = next;
+  } catch (e) {
+    console.warn('torch', e);
+  }
+  $('torch').classList.toggle('on', torchOn);
+};
 
 $('flip').onclick = () => {
   front = !front;

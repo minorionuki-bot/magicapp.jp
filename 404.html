@@ -24,7 +24,14 @@
   /* 高さは Safari のツールバーを除いた、実際に見えている高さ（100vh だと下のボタンがツールバーの裏に回った） */
   #app { position: fixed; left: 0; right: 0; top: 0; height: 100dvh; display: flex; flex-direction: column; }
   /* 上の黒い帯。長押しで演者用メニュー（お客さんには何もない場所に見える） */
-  #top { flex: 0 0 auto; height: calc(env(safe-area-inset-top) + 36px); -webkit-touch-callout: none; }
+  #top { flex: 0 0 auto; height: calc(env(safe-area-inset-top) + 36px); -webkit-touch-callout: none; position: relative; }
+  /* ライト（点けっぱなし）。標準のカメラのフラッシュと同じ左上。点いているときは黄色（2026-11-16） */
+  #torch { position: absolute; left: 16px; bottom: 1px; width: 34px; height: 34px; border-radius: 50%; border: 0; padding: 0;
+    background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; }
+  #torch[hidden] { display: none; }
+  #torch svg { width: 20px; height: 20px; }
+  #torch.on { background: var(--yellow); }
+  #torch.on svg { stroke: #000; }
   /* プレビューは 3:4 の高さを優先して取り、入りきらないときだけ縮める（はみ出した映像の端は切る）。
      余った高さは下のボタンの部分に回す（両方を伸ばすと半分ずつ分け合って、プレビューが横長になった） */
   #preview { position: relative; width: 100%; flex: 0 1 calc(100vw * 4 / 3); min-height: 0;
@@ -119,7 +126,13 @@
   </div>
 </div>
 <div id="app">
-  <div id="top"></div>
+  <div id="top">
+    <button id="torch" aria-label="ライト" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 2h8v4l-2 4v11a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L8 6z"/><path d="M8 6h8"/><path d="M12 13v2"/>
+      </svg>
+    </button>
+  </div>
   <div id="preview">
     <video id="video" playsinline muted autoplay disablepictureinpicture disableremoteplayback></video>
     <div id="frame"></div>
@@ -162,7 +175,7 @@
   // 5桁の番号のときだけ撮影画面を動かす。それ以外は普通の「ページが見つかりません」
   if (/^\/\d{5}\/?$/.test(location.pathname)) {
     // Safari は <base> を無視して /app.js を読みにいき、何も動かなかった（2026-10-13）ので、置き場所をそのまま書く
-    import('/photo/app.js?v=20261028140906').catch((e) => {
+    import('/photo/app.js?v=20261116140601').catch((e) => {
       const m = document.getElementById('message');
       const ja = /^ja\b/i.test(navigator.language || 'ja');
       m.textContent = (ja ? '読み込めませんでした。ページを読み込み直してください。\n' : 'Could not load. Please reload the page.\n') + e;
