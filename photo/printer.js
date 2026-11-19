@@ -1364,6 +1364,22 @@ export function eraseInk(quad, photo, expectedHalf = null) {
       // 肌はカードの内側だけで見る（背景が肌に近い色だと、カード全体が「手の中の穴」として埋まった。理由は Swift 側）
       if (!isInk && inside[i] && Math.sqrt(dr * dr + dg * dg + db * db) > 0.06 && g - b > 0.03) skinColor[i] = 1;
     }
+    // 赤いマークのふち（ピンク）は肌の色に見え、指にくっつくとマークごと「指」になった（IMG_8339、理由は Swift 側）。
+    // 鮮やかな赤のすぐ近くだけ、細い肌色（輪）を落とす（いったん削ってから戻す。太い指は残る）
+    {
+      const strong = new Uint8Array(n);
+      for (let i = 0; i < n; i++) {
+        if (!inside[i]) continue;
+        const s = Rs[i] + Gs[i] + Bs[i] + 1e-6;
+        if ((Rs[i] - Math.max(Gs[i], Bs[i])) / s > 0.55) strong[i] = 1;
+      }
+      dilate(strong, cw, ch, Math.max(4, Math.floor(cardW * 0.03)));
+      const opened = skinColor.slice();
+      const ro = Math.max(2, Math.floor(cardW * 0.012));
+      erode(opened, cw, ch, ro);
+      dilate(opened, cw, ch, ro);
+      for (let i = 0; i < n; i++) if (strong[i]) skinColor[i] = opened[i];
+    }
     erode(core, cw, ch, 1);
     dilate(core, cw, ch, 1);
     const both = core.slice();
@@ -1378,6 +1394,18 @@ export function eraseInk(quad, photo, expectedHalf = null) {
 
     // 肌は大きな塊だけ。すき間と穴を埋めて「手の形」にし、その中は塗らない
     skin = keepLargeRegions(skinColor, cw, ch, Math.floor(insideCount / 200));
+    // 指は必ずカードの縁から入ってくる。縁（幅の2%）に触れていない肌色の塊は指ではない（2026-11-19、アプリと同じ）。
+    // 暖色の暗い照明では赤いマークが橙色に写って肌の色に見え、マークごと「指」として残した（IMG_8337・8339）
+    {
+      const rim = inside.slice();
+      erode(rim, cw, ch, Math.max(3, Math.floor(cardW * 0.02)));
+      for (let i = 0; i < n; i++) rim[i] = inside[i] && !rim[i] ? 1 : 0;
+      const fromEdge = new Uint8Array(n);
+      for (const blob of regions(skin, cw, ch, 1)) {
+        if (blob.some((i) => rim[i])) for (const i of blob) fromEdge[i] = 1;
+      }
+      skin = fromEdge;
+    }
     const rr = Math.max(5, Math.floor(cardW * 0.03));
     dilate(skin, cw, ch, rr);
     erode(skin, cw, ch, rr);
