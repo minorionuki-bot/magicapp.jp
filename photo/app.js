@@ -12,6 +12,9 @@ const CARDS = {};
 for (const [s, name] of Object.entries(SUITS)) for (const r of RANKS) CARDS[r + s] = `${name}の${r}`;
 // 自分で登録したカード（Pro。記号は MY-<UUID>）。画像はリンクと一緒にクラウドから届く（server/supabase_005_my_cards.sql）
 const isMine = (c) => typeof c === 'string' && /^MY-[0-9A-Fa-f-]{36}$/.test(c);
+// 元の印刷を消さずに重ねるカード（自分の登録の「写ったカードのまま」）。アプリが JPEG の先頭にコメントとして印を入れる
+// （MagicPhoto/Models/MyCards.swift の overlayMarker。クラウドの表を変えずに済むように）
+const isOverlayFace = (b64) => { try { return atob(b64.slice(0, 64)).includes('MAGICPHOTO-OVERLAY'); } catch { return false; } };
 const isCard = (c) => !!CARDS[c] || isMine(c);
 const cardName = (c) => (isMine(c) ? '自分の登録' : CARDS[c]);
 const $ = (id) => document.getElementById(id);
@@ -155,11 +158,12 @@ const linkReady = hasLink ? loadLinkCard() : Promise.resolve(card);
 if (!hasLink) faceReady = loadFace(card);
 
 async function loadFace(name) {
-  let blob;
+  let blob, overlay = false;
   if (isMine(name)) {
     // 自分の登録：リンクと一緒に届いた JPEG（base64）
     const b64 = storage('myFace');
     if (!b64) { await call({ type: 'face', data: null }); return; }
+    overlay = isOverlayFace(b64);
     const bytes = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
     blob = new Blob([bytes], { type: 'image/jpeg' });
   } else {
@@ -173,7 +177,7 @@ async function loadFace(name) {
   const ctx = canvas.getContext('2d');
   ctx.drawImage(bitmap, 0, 0, CARD_W, CARD_H);
   const data = ctx.getImageData(0, 0, CARD_W, CARD_H).data;
-  await call({ type: 'face', data }, [data.buffer]);
+  await call({ type: 'face', data, overlay }, [data.buffer]);
 }
 
 // MARK: カメラ

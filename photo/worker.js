@@ -41,8 +41,27 @@ async function expectedMarks(corners, photo) {
 }
 
 let face = null;
+let faceOverlay = false;   // 元の印刷を消さずに重ねるカード（自分の登録の「写ったカードのまま」）
 let analyzed = null;
 let lastPrefetch = 0;   // 撮る前に素材を読み込んだ時刻   // analyze の結果（compose で使う）
+
+/** カードのまわり（eraseInk が書き換える範囲を含む、カードの幅の6%外側まで）の画素を写し取る */
+function saveRegion(photo, quad) {
+  const W = photo.width, H = photo.height;
+  const cardW = Math.hypot(quad[1].x - quad[0].x, quad[1].y - quad[0].y);
+  const m = cardW * 0.06;
+  const xs = quad.map((p) => p.x), ys = quad.map((p) => p.y);
+  const x0 = Math.max(0, Math.floor(Math.min(...xs) - m)), y0 = Math.max(0, Math.floor(Math.min(...ys) - m));
+  const x1 = Math.min(W, Math.ceil(Math.max(...xs) + m)), y1 = Math.min(H, Math.ceil(Math.max(...ys) + m));
+  if (x1 <= x0 || y1 <= y0) return null;
+  const data = new Uint8ClampedArray((x1 - x0) * (y1 - y0) * 4);
+  for (let y = y0; y < y1; y++) data.set(photo.data.subarray(4 * (y * W + x0), 4 * (y * W + x1)), 4 * (y - y0) * (x1 - x0));
+  return { x0, y0, x1, y1, data };
+}
+function restoreRegion(photo, r) {
+  const W = photo.width, w = r.x1 - r.x0;
+  for (let y = r.y0; y < r.y1; y++) photo.data.set(r.data.subarray(4 * (y - r.y0) * w, 4 * (y - r.y0 + 1) * w), 4 * (y * W + r.x0));
+}
 
 self.onmessage = async (e) => {
   const m = e.data;
@@ -50,6 +69,7 @@ self.onmessage = async (e) => {
     await ready;
     if (m.type === 'face') {
       face = m.data ? makeCardFace({ width: CARD_W, height: CARD_H, data: m.data }) : null;   // null＝絵柄の素材なし
+      faceOverlay = !!m.overlay;
       self.postMessage({ type: 'face', id: m.id });
     } else if (m.type === 'detect') {
       // 撮る前の枠：すでに長辺640pxに縮めた映像の1コマ
@@ -77,9 +97,12 @@ self.onmessage = async (e) => {
       const t1 = performance.now();
       const expected = corners ? await expectedMarks(corners, photo) : null;
       const t2 = performance.now();
+      // 消す前のカードのまわりを取っておく。どのカードに変えるかは撮ったあとに読み直すので、ここではまだ分からない。
+      // 重ねるだけのカードだったら、焼き込む前に元へ戻す
+      const original = corners ? saveRegion(photo, corners) : null;
       const erased = corners ? eraseInk(corners, photo, expected) : false;
       const t3 = performance.now();
-      analyzed = { id: m.id, photo, corners, erased, front: m.front };
+      analyzed = { id: m.id, photo, corners, erased, front: m.front, original };
       self.postMessage({ type: 'analyze', id: m.id, found: !!corners, erased,
         detectMs: t1 - t0, matchMs: t2 - t1, eraseMs: t3 - t2 });
     } else if (m.type === 'compose') {
@@ -87,7 +110,8 @@ self.onmessage = async (e) => {
       const a = analyzed;
       analyzed = null;
       const t0 = performance.now();
-      const patch = a && a.corners && face ? composite(face, a.corners, a.photo, a.front) : null;
+      if (a && a.corners && face && faceOverlay && a.erased && a.original) restoreRegion(a.photo, a.original);
+      const patch = a && a.corners && face ? composite(face, a.corners, a.photo, a.front, faceOverlay) : null;
       self.postMessage({ type: 'compose', id: m.id, hasFace: !!face, patch, composeMs: performance.now() - t0 },
         patch ? [patch.data.buffer] : []);
     } else {

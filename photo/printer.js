@@ -1699,7 +1699,8 @@ function fitQuadratic(pts, col) {
  * 返すのは書き換えた範囲だけ：{ x, y, width, height, data }（元の写真のその位置に重ねる）。
  * blurredFinger は内カメラのとき true（ぼやけた指のもやの下にも印刷を透かす）
  */
-export function composite(face, quad, photo, blurredFinger = false) {
+// overlay：元の印刷を消さずに、その上に重ねる（自分の登録の「写ったカードのまま」。理由は Swift 側）
+export function composite(face, quad, photo, blurredFinger = false, overlay = false) {
   const W = photo.width, H = photo.height;
   const cardW = len(sub(quad[1], quad[0]));
   const margin = cardW * 0.04;
@@ -1765,7 +1766,13 @@ export function composite(face, quad, photo, blurredFinger = false) {
   }
   if (sr.length <= 20) return null;
   const median = (a) => [...a].sort((p, q) => p - q)[a.length >> 1];
-  const paper = [median(sr), median(sg), median(sb)];
+  let paper = [median(sr), median(sg), median(sb)];
+  if (overlay) {
+    // 印刷が残っているので、紙の色は内側の明るい3割から測る（絵札では中央値が絵の色になった。IMG_6991）
+    const L = (i) => 0.2126 * sr[i] + 0.7152 * sg[i] + 0.0722 * sb[i];
+    const bright = sr.map((_, i) => i).sort((a, b) => L(b) - L(a)).slice(0, Math.max(1, Math.floor(sr.length * 3 / 10)));
+    paper = [median(bright.map((i) => sr[i])), median(bright.map((i) => sg[i])), median(bright.map((i) => sb[i]))];
+  }
   const paperSum = paper[0] + paper[1] + paper[2];
   const pc = paper.map((v) => v / paperSum);
   const plum = 0.2126 * paper[0] + 0.7152 * paper[1] + 0.0722 * paper[2];
@@ -1819,6 +1826,19 @@ export function composite(face, quad, photo, blurredFinger = false) {
   // 起点から「紙らしさが下がっていく方向」にだけ広げる（爪のツヤは間に指の谷を挟むので消える）
   const limit = paperLike.slice();
   for (let i = 0; i < n; i++) if (inside[i] < 0.5 || lowTexture[i]) limit[i] = 0;
+  // 重ねるだけのときは、紙と指に囲まれた印刷の上にもインクを乗せる（手書きの線がマークの上で途切れないように）。
+  // 縁のきわは背景の色が混ざって指に見えるので、消す処理と同じく除いて見る
+  if (overlay) {
+    const ins8 = new Uint8Array(n), paper8 = new Uint8Array(n);
+    for (let i = 0; i < n; i++) if (inside[i] > 0.5) ins8[i] = 1;
+    erode(ins8, cw, ch, Math.max(2, Math.floor(cardW * 0.01)));
+    for (let i = 0; i < n; i++) if (ins8[i] && colorDistance[i] < 0.07 && lum[i] > 0.55 * plum) paper8[i] = 1;
+    const hand = handReachingIn(Rs, Gs, Bs, ins8, paper8, pc, cw, ch, cardW);
+    const enclosed = connected.slice();
+    for (let i = 0; i < n; i++) if (hand[i]) enclosed[i] = 1;
+    fillHoles(enclosed, inside, cw, ch);
+    for (let i = 0; i < n; i++) if (enclosed[i] && !hand[i] && !lowTexture[i]) limit[i] = 1;
+  }
   const marker = new Float32Array(n);
   for (let i = 0; i < n; i++) if (connected[i]) marker[i] = limit[i];
   reconstructByDilation(marker, limit, cw, ch);
