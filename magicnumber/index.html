@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAGIC NUMBER｜マジシャン向けフォース電卓アプリ（iPhone）</title>
+  <meta name="description" content="マジシャン・メンタリスト向けのフォース電卓アプリ。計算の答えを、狙った数字や日時に導く演技用の電卓。App Clip対応で、お客様のiPhone（iOS 26.2以降）でもアプリを入れてもらわずに演じられます。">
+  <link rel="canonical" href="https://magicapp.jp/magicnumber/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicapp.jp/magicnumber/">
+  <meta property="og:title" content="MAGIC NUMBER｜マジシャン向けフォース電卓アプリ">
+  <meta property="og:description" content="プロ向けの電卓マジックアプリ">
+  <meta property="og:image" content="https://magicapp.jp/assets/magicnumber/ja/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#121212">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MAGIC NUMBER",
+    "alternateName": "MagicNumberPro",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "iOS 26.2以降",
+    "url": "https://magicapp.jp/magicnumber/",
+    "installUrl": "https://apps.apple.com/jp/app/id6780728531",
+    "offers": { "@type": "Offer", "price": "5000", "priceCurrency": "JPY" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #121212;
+      --panel: #1b1b1d;
+      --line: #2c2c2f;
+      --text: #f2f2f2;   /* 白：小見出しと、強調する言葉 */
+      --title: #d2d2d4;  /* 明るいグレー：最初の見出し */
+      --head: #aeaeb3;   /* グレー：欄の見出し */
+      --sub: #a1a1a6;    /* グレー：本文 */
+      --faint: #85858b;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, 'Helvetica Neue', 'Hiragino Sans', sans-serif;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    section { padding: clamp(72px, 10vw, 104px) 0; border-top: 1px solid var(--line); }
+    h2 { color: var(--head); font-size: clamp(21px, 5.7vw, 36px); font-weight: 500; line-height: 1.4; margin-bottom: 20px; text-wrap: balance; }
+    h3 { color: var(--text); font-size: 15px; font-weight: 600; margin-bottom: 6px; line-height: 1.6; }
+    p { color: var(--sub); font-size: 14px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* 冒頭：カバー画像のあとに、文字の見出しを置く */
+    .hero { padding: 32px 0 64px; }
+    @media (max-width: 640px) { .hero { padding-top: 0; } }
+    .hero .cover { display: block; width: 100%; height: auto; margin: 0 0 32px; border-radius: 20px; }
+    /* スマホでは画面の幅いっぱいに見せる */
+    @media (max-width: 640px) { .hero .cover { width: calc(100% + 40px); max-width: none; margin: 0 -20px 32px; border-radius: 0; } }
+    .hero h1 { color: var(--title); font-size: clamp(22px, 5.9vw, 35px); font-weight: 500; line-height: 1.45; margin-bottom: 14px; text-wrap: balance; }
+    .hero .lead { max-width: 640px; margin: 14px 0 28px; }
+    .hero .lead p { color: var(--sub); font-size: clamp(14px, 3.7vw, 15px); line-height: 1.7; }
+    .hero .lead p + p { margin-top: 10px; }
+    .hero .lead strong { font-weight: inherit; color: var(--text); }
+    .nowrap { display: inline-block; }
+    .appstore { display: inline-block; }
+    .appstore img { height: 52px; width: auto; }
+    .meta { font-size: 12px; color: var(--faint); margin-top: 14px; }
+
+    /* 文章を主役にする欄 */
+    .text { max-width: 640px; }
+    .text p + p { margin-top: 10px; }
+    /* 日時モードの画像を、冒頭のすぐ下で大きく見せる */
+    .showcase { padding-top: 56px; padding-bottom: 56px; }
+    .showcase figure { max-width: 520px; margin: 0 auto; }
+    .showcase img { display: block; width: 100%; height: auto; border-radius: 20px; }
+    .showcase figcaption { margin-top: 10px; font-size: 13px; color: var(--faint); }
+    /* 大きな画像の下に、細かい説明を小さくまとめる */
+    .big { display: block; width: 100%; height: auto; margin: 36px auto 0; border-radius: 20px; }
+    .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+    .modes p { font-size: 14px; }
+    @media (max-width: 640px) { .modes { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 640px; } }
+
+    /* 画面の画像：横に並べてスクロール（矢印ボタンつき） */
+    .car-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+    .car-buttons button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid #46464c; background: var(--panel); color: #fff; font-size: 17px; cursor: pointer; }
+    .car-buttons button:disabled { opacity: .3; cursor: default; }
+    .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+    .shots figure { flex: 0 0 min(66vw, 240px); scroll-snap-align: start; }
+    .shots img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid #46464c; }
+    .shots figcaption { margin-top: 10px; font-size: 13px; color: var(--faint); }
+
+    .more { margin-top: 20px; font-size: 13px; }
+    .more a { color: var(--text); }
+    .price { margin-bottom: 20px; font-size: 18px; font-weight: 500; color: var(--text); line-height: 1.5; }
+    .price span { margin-left: 10px; font-size: 14px; font-weight: 400; color: var(--sub); }
+
+    /* よくある質問 */
+    .faq { max-width: 680px; }
+    details { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; padding: 14px 28px 14px 0; font-size: 15px; font-weight: 500; color: var(--text); position: relative; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "＋"; position: absolute; right: 2px; top: 14px; color: var(--faint); }
+    details[open] summary::after { content: "−"; }
+    details p { padding: 0 0 16px; font-size: 14px; }
+
+    .profile { max-width: 640px; }
+    .profile p { color: var(--sub); font-size: 14px; margin-top: 12px; }
+    .profile .profile-name { color: var(--text); font-size: 17px; font-weight: 500; margin: 0 0 4px; }
+    .profile .profile-links { margin-top: 8px; }
+    .profile-links a { color: var(--text); margin: 0 20px 0 0; display: inline-block; padding: 4px 0; }
+
+    /* 一番下：ほかのアプリと、一覧への戻り道 */
+    .others { border-top: 1px solid var(--line); padding: 40px 0; }
+    .others h2 { color: var(--faint); font-size: 13px; font-weight: 500; margin-bottom: 14px; }
+    .others ul { display: grid; gap: 10px; max-width: 480px; list-style: none; }
+    .others ul a { display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; text-decoration: none; }
+    .others ul a:hover { border-color: #4a4a50; }
+    .others ul a::after { content: "›"; margin-left: auto; padding-right: 4px; font-size: 20px; line-height: 1; color: var(--faint); }
+    .others img { flex: none; display: block; width: 52px; height: 52px; border-radius: 12px; border: 1px solid #3a3a40; }
+    .others .app-name { display: block; color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.5; }
+    .others .app-about { display: block; color: var(--sub); font-size: 12px; line-height: 1.6; }
+    .others .all { display: inline-block; margin-top: 20px; padding: 4px 0; font-size: 13px; color: var(--text); }
+
+    footer { border-top: 1px solid var(--line); padding: 40px max(20px, calc((100% - 720px) / 2)) 56px; }
+    footer a { color: var(--faint); font-size: 13px; text-decoration: none; margin: 0 20px 0 0; display: inline-block; padding: 4px 0; }
+    footer a:hover { color: var(--text); }
+    footer p { font-size: 12px; color: var(--faint); margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <header class="hero">
+    <img class="cover" src="/assets/magicnumber/ja/cover.jpg" width="1280" height="720" alt="MAGIC NUMBER。App Clipに対応した演技用の電卓アプリ">
+    <h1><span class="nowrap">プロ向けの</span><span class="nowrap">電卓マジックアプリ</span></h1>
+    <div class="lead">
+      <p>電卓で掛け算や足し算を使いながら、ランダムな数字を作り上げます。完全ランダムなその数字が、<strong>お札のシリアルナンバー</strong>と一致したり、<strong>その瞬間の日付と時刻</strong>になったり。</p>
+      <p>ご自身のアイデアや手順に合わせて使えます。お客様のiPhoneでも同じことができます。</p>
+    </div>
+    <a class="appstore" href="https://apps.apple.com/jp/app/id6780728531" target="_blank" rel="noopener">
+      <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Storeでダウンロード">
+    </a>
+    <p class="meta">iPhone用アプリ・iOS 26.2以降 ／ ¥5,000 買い切り</p>
+  </header>
+
+  <section class="showcase" aria-label="日時モードの例">
+    <figure>
+      <img src="/assets/magicnumber/ja/datetime-crop.jpg" width="864" height="912" alt="日時モードの設定画面と、日付と時刻が答えになった電卓の画面">
+      <figcaption>日時モードの設定画面と、電卓の画面</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="screens-title">
+    <h2 id="screens-title" class="sr">アプリの画面</h2>
+    <div class="carousel">
+      <div class="car-buttons">
+        <button type="button" class="car-prev" aria-label="前の画像へ">←</button>
+        <button type="button" class="car-next" aria-label="次の画像へ">→</button>
+      </div>
+      <div class="shots" tabindex="0" aria-label="アプリの画面の画像（横にスクロール）">
+        <figure>
+          <img src="/assets/magicnumber/ja/screen-calc.jpg" width="588" height="1280" loading="lazy" alt="計算中の電卓画面">
+          <figcaption>計算中の電卓画面</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/magicnumber/ja/screen-start.jpg" width="588" height="1280" loading="lazy" alt="演技開始前の電卓画面">
+          <figcaption>演技開始前の電卓画面</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/magicnumber/ja/screen-slots.jpg" width="588" height="1280" loading="lazy" alt="最大4パターンの割り当て">
+          <figcaption>最大4パターンの割り当て</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/magicnumber/ja/screen-modes.jpg" width="588" height="1280" loading="lazy" alt="フォースモードを選択">
+          <figcaption>フォースモードを選択</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/magicnumber/ja/screen-number.jpg" width="588" height="1280" loading="lazy" alt="数字と発動条件を設定">
+          <figcaption>数字と発動条件を設定</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="modes-title">
+    <h2 id="modes-title"><span class="nowrap">使える</span><span class="nowrap">3つのモード</span></h2>
+    <img class="big" src="/assets/magicnumber/ja/modes.jpg" width="1400" height="788" loading="lazy" alt="数字・日時・即興の3つのモードを、時計の4つの位置に最大4パターン登録できることを示す図">
+    <div class="modes">
+      <div>
+        <h3>数字モード</h3>
+        <p>事前に決めた数字へ。お札のシリアルナンバーや、予言した数字を答えにできます。</p>
+      </div>
+      <div>
+        <h3>日時モード</h3>
+        <p>計算した瞬間の日付・時刻へ。表示形式や追加する時間も設定できます。</p>
+      </div>
+      <div>
+        <h3>即興モード</h3>
+        <p>その場で決めた数字へ。演技の直前に入力した数字を使えます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="spectator-title">
+    <h2 id="spectator-title"><span class="nowrap">お客様のiPhoneでも</span><span class="nowrap">使用可能</span></h2>
+    <div class="text">
+      <p>自分のiPhoneだけではなく、お客様のiPhoneでも使用できます。</p>
+      <p>App Clipを使用することで、お客様のiPhoneをお借りしてすぐに起動できます。アプリのインストールや、隠れてのタイピングなどは不要です。</p>
+      <p class="meta">お客様のiPhoneは、iOS 26.2以降と通信環境が必要です。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="ui-title">
+    <h2 id="ui-title" class="sr">最新のUIに対応</h2>
+    <img class="big" style="margin-top:0" src="/assets/magicnumber/ja/latest-ui.jpg" width="1280" height="720" loading="lazy" alt="最新のUIに対応した電卓の画面">
+  </section>
+
+
+  <section aria-labelledby="faq-title">
+    <h2 id="faq-title">よくある質問</h2>
+    <div class="faq">
+      <details>
+        <summary>どのiPhoneで使えますか？</summary>
+        <p>iOS 26.2以降にアップデートした、iPhone 11以降とiPhone SE（第2世代以降）で使えます。iPhone X・XS・XRと、それより前の機種では使えません。お客様のiPhoneで演じる場合も、同じ条件です。</p>
+      </details>
+      <details>
+        <summary>購入したアプリが、そのまま電卓のアプリですか？</summary>
+        <p>アプリは、各種設定をするためのものです。ご自身のiPhoneで演じるときは、Web版の電卓をSafariで開き、電卓のアイコンでホーム画面に追加して使えます。お客様のiPhoneでは、App Clipで電卓を開きます。App Clipは、アプリをインストールしなくても使えるAppleの仕組みです。</p>
+      </details>
+      <details>
+        <summary>お客様もアプリを入れる必要はありますか？</summary>
+        <p>ありません。App Clipで電卓が開きます。</p>
+      </details>
+      <details>
+        <summary>インターネット接続は必要ですか？</summary>
+        <p>お客様のiPhoneで演じる場合は必要です。自分のiPhoneでは、事前に設定の反映などを済ませておけば、演技の瞬間に接続がなくても使えます。</p>
+      </details>
+      <details>
+        <summary>必要なものはありますか？</summary>
+        <p>お客様のiPhoneで密かに起動したい場合は、別途NFCタグをご用意ください。タグへの書き込みは、アプリの中でできます。タグを使わない場合は、QRコードからも起動できます。</p>
+      </details>
+      <details>
+        <summary>月額料金はかかりますか？</summary>
+        <p>かかりません。買い切りで、アプリ内課金もありません。</p>
+      </details>
+    </div>
+    <p class="more"><a href="https://members.magicianminori.com/magic-number/" target="_blank" rel="noopener">操作や準備の詳しい説明は、マジシャン限定ページへ</a></p>
+  </section>
+
+  <section aria-label="価格とダウンロード">
+    <p class="price">¥5,000<span>買い切り</span></p>
+    <a class="appstore" href="https://apps.apple.com/jp/app/id6780728531" target="_blank" rel="noopener">
+      <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Storeでダウンロード">
+    </a>
+    <p class="meta">iPhone用アプリ・iOS 26.2以降</p>
+  </section>
+
+  <section aria-label="制作者">
+    <div class="profile">
+      <p class="profile-name" lang="en">Created by MINORI</p>
+      <p class="profile-links"><a href="https://www.magicianminori.com/" target="_blank" rel="noopener">公式サイト</a></p>
+    </div>
+  </section>
+
+  <nav class="others" aria-labelledby="others-title">
+    <h2 id="others-title">ほかのアプリ</h2>
+    <ul>
+      <li><a href="/magicportal/">
+        <img src="/assets/icons/magicportal.png" width="52" height="52" loading="lazy" alt="">
+        <span><span class="app-name">MAGIC PORTAL</span><span class="app-about">画面と実物をつなぐマジックアプリ</span></span>
+      </a></li>
+      <li><a href="/magicphoto/">
+        <img src="/assets/icons/magicphoto.png" width="52" height="52" loading="lazy" alt="">
+        <span><span class="app-name">MagicPhoto</span><span class="app-about">写真の中でカードが変わるマジックアプリ</span></span>
+      </a></li>
+      <li><a href="/onecue/">
+        <img src="/assets/icons/onecue.png" width="52" height="52" loading="lazy" alt="">
+        <span><span class="app-name">OneCue</span><span class="app-about">パフォーマー向けの本番用音響アプリ</span></span>
+      </a></li>
+    </ul>
+    <a class="all" href="/">アプリ一覧を見る →</a>
+  </nav>
+
+</main>
+
+<footer>
+  <a href="/privacy/">プライバシーポリシー</a>
+  <a href="mailto:iam@magicianminori.com">お問い合わせ</a>
+  <p>iam@magicianminori.com</p>
+  <p>© 2026 Minori Onuki</p>
+</footer>
+
+<script>
+  // 矢印ボタンで画像を1枚ずつ送る。ボタンがなくても指で横にスクロールできる
+  document.querySelectorAll('.carousel').forEach(function (c) {
+    var list = c.querySelector('.shots'), prev = c.querySelector('.car-prev'), next = c.querySelector('.car-next');
+    function step() { return list.querySelector('figure').getBoundingClientRect().width + 16; }
+    function update() {
+      prev.disabled = list.scrollLeft <= 4;
+      next.disabled = list.scrollLeft >= list.scrollWidth - list.clientWidth - 4;
+    }
+    prev.addEventListener('click', function () { list.scrollBy({ left: -step(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { list.scrollBy({ left: step(), behavior: 'smooth' }); });
+    list.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>
+
+</body>
+</html>

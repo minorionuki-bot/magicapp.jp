@@ -1,43 +1,181 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MagicPhoto サポート</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:-apple-system,'Helvetica Neue',sans-serif;
-  background:#f9f9f9;color:#1a1a1a;
-  line-height:1.8;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MagicPhoto｜写真の中でカードが変わるマジックアプリ・サポート</title>
+  <meta name="description" content="MagicPhotoは、写真の中でトランプが変わるマジックを演じるための、マジシャン・パフォーマー向けアプリです。使い方とサポートもこちら。">
+  <link rel="canonical" href="https://magicapp.jp/magicphoto/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicapp.jp/magicphoto/">
+  <meta property="og:title" content="MagicPhoto">
+  <meta property="og:description" content="写真の中で、カードが変わる。">
+  <meta name="theme-color" content="#121212">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MagicPhoto",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "iOS 16.0以降",
+  "url": "https://magicapp.jp/magicphoto/",
+  "installUrl": "https://apps.apple.com/jp/app/id6822973749",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "JPY"
+  }
 }
-.container{
-  max-width:680px;margin:0 auto;
-  padding:60px 24px 80px;
-}
-h1{font-size:26px;font-weight:700;margin-bottom:8px}
-.subtitle{font-size:14px;color:#888;margin-bottom:48px}
-h2{font-size:16px;font-weight:600;margin:36px 0 10px}
-p,li{font-size:15px;color:#333}
-ul{padding-left:20px}
-li{margin-bottom:6px}
-.contact{
-  margin-top:48px;padding:20px 24px;
-  background:#fff;border-radius:12px;
-  border:1px solid #e8e8e8;
-}
-.contact p{font-size:14px;color:#555}
-.contact a{color:#1a1a1a}
-</style>
+  </script>
+  <style>
+    :root {
+      --bg: #121212;
+      --panel: #1b1b1d;
+      --line: #2c2c2f;
+      --text: #f2f2f2;   /* 白：小見出しと、強調する言葉 */
+      --title: #d2d2d4;  /* 明るいグレー：最初の見出し */
+      --head: #aeaeb3;   /* グレー：欄の見出し */
+      --sub: #a1a1a6;    /* グレー：本文 */
+      --faint: #85858b;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, 'Helvetica Neue', 'Hiragino Sans', sans-serif;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    section { padding: clamp(72px, 10vw, 104px) 0; border-top: 1px solid var(--line); }
+    h2 { color: var(--head); font-size: clamp(21px, 5.7vw, 36px); font-weight: 500; line-height: 1.4; margin-bottom: 20px; text-wrap: balance; }
+    h3 { color: var(--text); font-size: 15px; font-weight: 600; margin-bottom: 6px; line-height: 1.6; }
+    p { color: var(--sub); font-size: 14px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* 冒頭：カバー画像のあとに、文字の見出しを置く */
+    .hero { padding: 32px 0 64px; }
+    @media (max-width: 640px) { .hero { padding-top: 0; } }
+    .hero .cover { display: block; width: 100%; height: auto; margin: 0 0 32px; border-radius: 20px; }
+    /* スマホでは画面の幅いっぱいに見せる */
+    @media (max-width: 640px) { .hero .cover { width: calc(100% + 40px); max-width: none; margin: 0 -20px 32px; border-radius: 0; } }
+    .hero h1 { color: var(--title); font-size: clamp(22px, 5.9vw, 35px); font-weight: 500; line-height: 1.45; margin-bottom: 14px; text-wrap: balance; }
+    .hero .lead { max-width: 640px; margin: 14px 0 28px; }
+    .hero .lead p { color: var(--sub); font-size: clamp(14px, 3.7vw, 15px); line-height: 1.7; }
+    .hero .lead p + p { margin-top: 10px; }
+    .hero .lead strong { font-weight: inherit; color: var(--text); }
+    .nowrap { display: inline-block; }
+    .appstore { display: inline-block; }
+    .appstore img { height: 52px; width: auto; }
+    .meta { font-size: 12px; color: var(--faint); margin-top: 14px; }
+
+    /* 文章を主役にする欄 */
+    .text { max-width: 640px; }
+    .text p + p { margin-top: 10px; }
+    .more { margin-top: 20px; font-size: 13px; }
+    .more a { color: var(--text); }
+    .price { margin-bottom: 20px; font-size: 18px; font-weight: 500; color: var(--text); line-height: 1.5; }
+    .price span { margin-left: 10px; font-size: 14px; font-weight: 400; color: var(--sub); }
+
+    /* よくある質問 */
+    .faq { max-width: 680px; }
+    details { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; padding: 14px 28px 14px 0; font-size: 15px; font-weight: 500; color: var(--text); position: relative; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "＋"; position: absolute; right: 2px; top: 14px; color: var(--faint); }
+    details[open] summary::after { content: "−"; }
+    details p { padding: 0 0 16px; font-size: 14px; }
+
+    .profile { max-width: 640px; }
+    .profile p { color: var(--sub); font-size: 14px; margin-top: 12px; }
+    .profile .profile-name { color: var(--text); font-size: 17px; font-weight: 500; margin: 0 0 4px; }
+    .profile .profile-links { margin-top: 8px; }
+    .profile-links a { color: var(--text); margin: 0 20px 0 0; display: inline-block; padding: 4px 0; }
+
+    /* このページの部品 */
+    .hero .banner { display: block; width: 100%; height: auto; margin: 0 0 32px; border-radius: 20px; }
+    @media (max-width: 640px) { .hero .banner { width: calc(100% + 40px); max-width: none; margin: 0 -20px 32px; border-radius: 0; } }
+    .hero .icon { display: block; width: 88px; height: 88px; border-radius: 20px; border: 1px solid var(--line); margin: 24px 0 14px; }
+    .appname { font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 10px; }
+    .hero p.lead { font-size: clamp(14px, 3.7vw, 15px); line-height: 1.7; margin: 0 0 28px; }
+    /* 特徴は枠を付けず、文章で並べる */
+    .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; margin-top: 8px; }
+    @media (max-width: 640px) { .features { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+    .plans { margin-bottom: 28px; list-style: none; }
+    .plans li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .plans li:first-child { padding-top: 0; }
+    .hero .cover-logo { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: #000; }
+    .hero .cover-logo img { height: 62%; width: auto; }
+    .phones { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px; }
+    .phones figure { width: min(100%, 290px); }
+    .phones img { display: block; width: 100%; height: auto; border: 6px solid #26262a; border-radius: 42px; box-shadow: 0 0 0 1px #55555c; background: #000; }
+    .phones figcaption { margin-top: 12px; font-size: 13px; color: var(--faint); }
+    .support { max-width: 680px; }
+    .support h3 { margin-top: 28px; }
+    .support ul { padding-left: 20px; }
+    .support li, .support p { font-size: 14px; color: var(--sub); }
+    .support a { color: var(--text); overflow-wrap: anywhere; }
+
+    /* 一番下：ほかのアプリと、一覧への戻り道 */
+    .others { border-top: 1px solid var(--line); padding: 40px 0; }
+    .others h2 { color: var(--faint); font-size: 13px; font-weight: 500; margin-bottom: 14px; }
+    .others ul { display: grid; gap: 10px; max-width: 480px; list-style: none; }
+    .others ul a { display: flex; align-items: center; gap: 14px; padding: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; text-decoration: none; }
+    .others ul a:hover { border-color: #4a4a50; }
+    .others ul a::after { content: "›"; margin-left: auto; padding-right: 4px; font-size: 20px; line-height: 1; color: var(--faint); }
+    .others img { flex: none; display: block; width: 52px; height: 52px; border-radius: 12px; border: 1px solid #3a3a40; }
+    .others .app-name { display: block; color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.5; }
+    .others .app-about { display: block; color: var(--sub); font-size: 12px; line-height: 1.6; }
+    .others .all { display: inline-block; margin-top: 20px; padding: 4px 0; font-size: 13px; color: var(--text); }
+
+    footer { border-top: 1px solid var(--line); padding: 40px max(20px, calc((100% - 720px) / 2)) 56px; }
+    footer a { color: var(--faint); font-size: 13px; text-decoration: none; margin: 0 20px 0 0; display: inline-block; padding: 4px 0; }
+    footer a:hover { color: var(--text); }
+    footer p { font-size: 12px; color: var(--faint); margin-top: 8px; }
+  </style>
 </head>
 <body>
-<div class="container">
-  <h1>MagicPhoto</h1>
-  <p class="subtitle">マジシャン・パフォーマー向けの写真マジックアプリ</p>
 
-  <p>お客さんに白いカードを持ってもらい、写真を撮る。保存された写真を見ると、カードがあなたの選んだ1枚に変わっている――。MagicPhoto は、写真の中でトランプが変わるマジックを演じるためのアプリです。</p>
+<main class="wrap">
 
-  <h2>使い方</h2>
+  <header class="hero">
+    <div class="banner cover-logo" role="img" aria-label="MagicPhoto"><img src="/assets/icons/magicphoto.png" width="256" height="256" alt=""></div>
+    <h1><span class="nowrap">写真の中で、</span><span class="nowrap">カードが変わる。</span></h1>
+    <p class="lead"><span class="nowrap">お客さんに白いカードを持ってもらい、</span><span class="nowrap">写真を撮る。</span><br><span class="nowrap">保存された写真では、</span><span class="nowrap">選んだ1枚に変わっています。</span></p>
+    <a class="appstore" href="https://apps.apple.com/jp/app/id6822973749" target="_blank" rel="noopener">
+      <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Storeでダウンロード">
+    </a>
+    <p class="meta">iOS 16以降 ／ 無料（買い切りのProあり）</p>
+    <p class="meta"><a href="#support" style="color:inherit">使い方・サポートはこちら</a></p>
+  </header>
+
+  <section aria-labelledby="about-title">
+    <h2 id="about-title"><span class="nowrap">お客さんの手の中の</span><span class="nowrap">1枚が、写真で変わる。</span></h2>
+    <div class="features">
+      <div class="feature">
+        <h3>お客さんのスマホで撮る</h3>
+        <p>リンクを開くと、ブラウザがそのままカメラになります。アプリを入れてもらう必要はありません。無料版はお試しで、写真に印が入ります。</p>
+      </div>
+      <div class="feature">
+        <h3>このiPhoneでも撮る</h3>
+        <p>自分のiPhoneでも撮影でき、変化した状態の写真がカメラロールに保存されます。</p>
+      </div>
+      <div class="feature">
+        <h3>カードは選ぶだけ</h3>
+        <p>マークを選んで、並んだカードをタップします。選んだカードは、お客さんのリンクにも反映されます。</p>
+      </div>
+      <div class="feature">
+        <h3>英語の画面にも対応</h3>
+        <p>お客さんのスマホが日本語以外の場合は、英語で表示します。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="support-title">
+    <h2 id="support-title">使い方・サポート</h2>
+    <div class="support" id="support">
+  <h3>使い方</h3>
   <ul>
     <li>「カード」タブで、変化させるカードを選びます</li>
     <li>「設定」タブのリンクを、お客さんのスマートフォンで開いてもらいます(NFCタグに書き込んでおくと、かざすだけで開けます)</li>
@@ -46,19 +184,60 @@ li{margin-bottom:6px}
   </ul>
   <p>詳しい使い方とうまくいくコツは、アプリの「その他」タブの「How To Use」をご覧ください。</p>
 
-  <h2>よくある質問</h2>
+  <h3>よくある質問</h3>
   <p><b>カードが変わりません</b><br>数字とマークに指がかからないように持ってもらい、明るい場所で撮ってください。白っぽい四角い物がほかに写っているときは、撮る前にカードをタップしてください。</p>
   <p style="margin-top:12px"><b>カードを変えたのに、お客さんのページに反映されません</b><br>お客さんのスマートフォンで、リンクを開き直してください。</p>
   <p style="margin-top:12px"><b>購入したProが使えません</b><br>「その他」タブの「購入を復元」を押してください。</p>
 
-  <h2>プライバシー</h2>
+  <h3>プライバシー</h3>
   <p><a href="/magicphoto/privacy/">プライバシーポリシー</a></p>
 
-  <h2>お問い合わせ</h2>
+  <h3>お問い合わせ</h3>
   <div class="contact">
     <p>ご質問・不具合のご報告は以下までご連絡ください。</p>
-    <p style="margin-top:10px"><a href="mailto:minori_onuki@yahoo.co.jp">minori_onuki@yahoo.co.jp</a></p>
+    <p style="margin-top:10px"><a href="mailto:iam@magicianminori.com">iam@magicianminori.com</a></p>
   </div>
-</div>
+    </div>
+  </section>
+
+  <section aria-label="価格とダウンロード">
+    <ul class="faq plans">
+      <li><h3>無料版</h3><p>エース4枚が使えます。回数の制限はありません。お客さんのスマホで撮る機能はお試しです。</p></li>
+      <li><h3>MagicPhoto Pro（買い切り）</h3><p>お客さんのスマホで撮る（印なし）、52枚すべてのカード、画像の登録。価格はアプリ内で確認できます。</p></li>
+    </ul>
+    <a class="appstore" href="https://apps.apple.com/jp/app/id6822973749" target="_blank" rel="noopener">
+      <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Storeでダウンロード">
+    </a>
+    <p class="meta">iOS 16以降</p>
+  </section>
+
+  <nav class="others" aria-labelledby="others-title">
+    <h2 id="others-title">ほかのアプリ</h2>
+    <ul>
+      <li><a href="/magicnumber/">
+        <img src="/assets/icons/magicnumber.png" width="52" height="52" loading="lazy" alt="">
+        <span><span class="app-name">MAGIC NUMBER</span><span class="app-about">プロ向けの電卓マジックアプリ</span></span>
+      </a></li>
+      <li><a href="/magicportal/">
+        <img src="/assets/icons/magicportal.png" width="52" height="52" loading="lazy" alt="">
+        <span><span class="app-name">MAGIC PORTAL</span><span class="app-about">画面と実物をつなぐマジックアプリ</span></span>
+      </a></li>
+      <li><a href="/onecue/">
+        <img src="/assets/icons/onecue.png" width="52" height="52" loading="lazy" alt="">
+        <span><span class="app-name">OneCue</span><span class="app-about">パフォーマー向けの本番用音響アプリ</span></span>
+      </a></li>
+    </ul>
+    <a class="all" href="/">アプリ一覧を見る →</a>
+  </nav>
+
+</main>
+
+<footer>
+  <a href="/magicphoto/privacy/">プライバシーポリシー</a>
+  <a href="mailto:iam@magicianminori.com">お問い合わせ</a>
+  <p>iam@magicianminori.com</p>
+  <p>© 2026 Minori Onuki</p>
+</footer>
+
 </body>
 </html>

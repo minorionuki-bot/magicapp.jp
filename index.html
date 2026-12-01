@@ -3,177 +3,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MAGIC NUMBER – Pro Magic Calculator</title>
-  <meta name="description" content="プロのマジシャン・メンタリスト向け演技用電卓アプリ。どんな計算式でも、あなたが決めた数字が答えになる。">
+  <title>APPS for MAGICIANS｜マジシャン・パフォーマー向けアプリ</title>
+  <meta name="description" content="マジシャン・パフォーマー向けのiPhoneアプリ一覧。フォース電卓のMAGIC NUMBER、MAGIC PORTAL、MagicPhoto、本番の音響を進めるOneCue。">
+  <link rel="canonical" href="https://magicapp.jp/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicapp.jp/">
+  <meta property="og:title" content="APPS for MAGICIANS by MINORI">
+  <meta property="og:description" content="マジシャン・パフォーマーのためのiPhoneアプリ。">
+  <meta name="theme-color" content="#121212">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "MAGIC NUMBER",
+      "url": "https://magicapp.jp/magicnumber/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "MAGIC PORTAL",
+      "url": "https://magicapp.jp/magicportal/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "MagicPhoto",
+      "url": "https://magicapp.jp/magicphoto/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "OneCue",
+      "url": "https://magicapp.jp/onecue/"
+    }
+  ]
+}
+  </script>
   <style>
+    :root { --bg: #121212; --panel: #1b1b1d; --line: #2c2c2f; --text: #f2f2f2; --title: #d2d2d4; --sub: #a1a1a6; --faint: #85858b; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, 'Helvetica Neue', 'Hiragino Sans', sans-serif; line-height: 1.65; overflow-wrap: anywhere; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    .nowrap { display: inline-block; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    header { padding: 56px 0 36px; }
+    /* サイト名：細い文字を、字間を広げて見せる */
+    h1 { color: var(--title); font-family: 'Helvetica Neue', -apple-system, sans-serif; font-weight: 200; font-size: clamp(23px, 6.4vw, 36px); line-height: 1.4; letter-spacing: .16em; text-wrap: balance; }
+    .by { color: var(--faint); font-size: 12px; letter-spacing: .4em; margin-top: 10px; }
 
-    body {
-      background: #121212;
-      color: #fff;
-      font-family: -apple-system, 'Helvetica Neue', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 48px 24px;
-      text-align: center;
-    }
+    .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: 64px; }
+    @media (max-width: 700px) { .apps { grid-template-columns: minmax(0, 1fr); } }
+    .app-card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; }
+    /* カードの上にバナー（16:9）。カードの端まで広げる */
+    .app-banner { display: block; margin: -18px -18px 16px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 17px 17px 0 0; background: #000; border-bottom: 1px solid var(--line); }
+    .app-banner img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .app-banner img.logo-only { object-fit: contain; }
+    h2 { font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .app-lead { font-size: 13px; line-height: 1.6; margin-top: 4px; }
+    .app-text { color: var(--sub); font-size: 13px; margin-top: 12px; }
+    .app-meta { color: var(--faint); font-size: 12px; margin-top: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 18px; }
+    .btn { display: inline-block; background: #fff; color: #111; border: 1px solid #fff; border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 500; text-decoration: none; }
+    .btn.ghost { background: transparent; color: #fff; border-color: #55555a; }
 
-    .logo {
-      width: min(320px, 80vw);
-      margin-bottom: 32px;
-    }
+    .maker { border-top: 1px solid var(--line); padding: 48px 0; }
+    .profile { max-width: 640px; }
+    .profile p { color: var(--sub); font-size: 14px; margin-top: 12px; }
+    .profile .profile-name { color: var(--text); font-size: 17px; font-weight: 500; margin: 0; }
+    .profile .profile-links { margin-top: 8px; }
+    .profile-links a { color: var(--text); margin: 0 20px 0 0; display: inline-block; padding: 4px 0; }
 
-    .tagline {
-      font-size: clamp(15px, 2.5vw, 18px);
-      color: #aaa;
-      line-height: 1.7;
-      max-width: 480px;
-      margin-bottom: 48px;
-    }
-
-    .tagline strong {
-      color: #fff;
-    }
-
-    .appstore-btn {
-      display: inline-block;
-      margin-bottom: 64px;
-    }
-
-    .appstore-btn img {
-      height: 52px;
-      opacity: 0.95;
-      transition: opacity .2s;
-    }
-
-    .appstore-btn:hover img { opacity: 1; }
-
-    .divider {
-      width: 48px;
-      height: 1px;
-      background: #333;
-      margin: 0 auto 40px;
-    }
-
-    .features {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      max-width: 400px;
-      width: 100%;
-      margin-bottom: 64px;
-      text-align: left;
-    }
-
-    .feature {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
-    .feature-icon {
-      font-size: 22px;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .feature-text strong {
-      display: block;
-      font-size: 15px;
-      color: #FE9100;
-      margin-bottom: 3px;
-    }
-
-    .feature-text span {
-      font-size: 13px;
-      color: #888;
-      line-height: 1.6;
-    }
-
-    footer {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    footer a {
-      color: #555;
-      font-size: 13px;
-      text-decoration: none;
-      transition: color .2s;
-    }
-
-    footer a:hover { color: #FE9100; }
-
-    .footer-links {
-      display: flex;
-      gap: 24px;
-    }
-
-    .contact {
-      font-size: 12px;
-      color: #444;
-    }
+    footer { border-top: 1px solid var(--line); padding: 40px max(20px, calc((100% - 720px) / 2)) 56px; }
+    footer a { color: var(--faint); font-size: 13px; text-decoration: none; margin: 0 20px 0 0; display: inline-block; padding: 4px 0; }
+    footer a:hover { color: #fff; }
+    footer p { font-size: 12px; color: var(--faint); margin-top: 8px; }
   </style>
 </head>
 <body>
 
-  <img class="logo" src="logo.png" alt="MAGIC NUMBER">
+<main class="wrap">
 
-  <p class="tagline">
-    <strong>どんな計算式でも、あなたが決めた数字が答えになる。</strong><br>
-    プロのマジシャン・メンタリスト向け演技用電卓アプリ
-  </p>
+  <header>
+    <h1 lang="en"><span class="nowrap">APPS</span> <span class="nowrap">for MAGICIANS</span></h1>
+    <p class="by" lang="en">by MINORI</p>
+  </header>
 
-  <a class="appstore-btn" href="https://apps.apple.com/jp/app/id6780728531" target="_blank" rel="noopener">
-    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
-  </a>
-
-  <div class="divider"></div>
-
-  <div class="features">
-    <div class="feature">
-      <div class="feature-icon">🔢</div>
-      <div class="feature-text">
-        <strong>数字モード</strong>
-        <span>事前に設定した数字にフォース。観客がどう計算しても答えはひとつ。</span>
+  <div class="apps">
+    <article class="app-card">
+      <a class="app-banner" href="/magicnumber/" tabindex="-1" aria-hidden="true"><img src="/assets/banners/magicnumber.jpg" width="960" height="540" alt=""></a>
+      <h2>MAGIC NUMBER</h2>
+      <p class="app-lead"><span class="nowrap">プロ向けの</span><span class="nowrap">電卓マジックアプリ</span></p>
+      <p class="app-text">狙った数字や日時に導く、演技用の電卓。対応するお客様のiPhoneでは、アプリを入れてもらわずに演じられます。</p>
+      <p class="app-meta">¥5,000 買い切り ／ iPhone・iOS 26.2以降</p>
+      <div class="actions">
+        <a class="btn" href="/magicnumber/">詳しく見る<span class="sr">（MAGIC NUMBER）</span></a><a class="btn ghost" href="https://apps.apple.com/jp/app/id6780728531" target="_blank" rel="noopener">App Storeで見る<span class="sr">（MAGIC NUMBER）</span></a>
       </div>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🕐</div>
-      <div class="feature-text">
-        <strong>時刻モード</strong>
-        <span>現在の日付・時刻を自然な計算結果として演出。</span>
+    </article>
+    <article class="app-card">
+      <a class="app-banner" href="/magicportal/" tabindex="-1" aria-hidden="true"><img src="/assets/banners/magicportal.jpg" width="960" height="540" alt=""></a>
+      <h2>MAGIC PORTAL</h2>
+      <p class="app-lead"><span class="nowrap">画面の中のアイテムを、</span><span class="nowrap">現実へ。</span></p>
+      <p class="app-text">画面の中と手元の実物をつなぐ演出のためのアプリ。コインやカード、写真から選んだ画像などを使えます。</p>
+      <p class="app-meta">¥800 ／ iOS 17.6以降</p>
+      <div class="actions">
+        <a class="btn" href="/magicportal/">詳しく見る<span class="sr">（MAGIC PORTAL）</span></a><a class="btn ghost" href="https://apps.apple.com/jp/app/id6765619689" target="_blank" rel="noopener">App Storeで見る<span class="sr">（MAGIC PORTAL）</span></a>
       </div>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">✨</div>
-      <div class="feature-text">
-        <strong>即興モード</strong>
-        <span>その場でフォース数字を設定。借りたお札や選ばれたカードにも対応。</span>
+    </article>
+    <article class="app-card">
+      <a class="app-banner" href="/magicphoto/" tabindex="-1" aria-hidden="true"><img class="logo-only" src="/assets/icons/magicphoto.png" width="256" height="256" alt=""></a>
+      <h2>MagicPhoto</h2>
+      <p class="app-lead"><span class="nowrap">写真の中で、</span><span class="nowrap">カードが変わる。</span></p>
+      <p class="app-text">お客さんに白いカードを持ってもらって撮影すると、保存した写真では、選んでおいたトランプに変わっています。</p>
+      <p class="app-meta">無料（買い切りのProあり） ／ iOS 16以降</p>
+      <div class="actions">
+        <a class="btn" href="/magicphoto/">詳しく見る<span class="sr">（MagicPhoto）</span></a><a class="btn ghost" href="https://apps.apple.com/jp/app/id6822973749" target="_blank" rel="noopener">App Storeで見る<span class="sr">（MagicPhoto）</span></a>
       </div>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">📱</div>
-      <div class="feature-text">
-        <strong>App Clip対応</strong>
-        <span>NFCやQRコードから即起動。観客のスマホにインストール不要。</span>
+    </article>
+    <article class="app-card">
+      <a class="app-banner" href="/onecue/" tabindex="-1" aria-hidden="true"><img src="/assets/banners/onecue.jpg" width="960" height="540" alt=""></a>
+      <h2>OneCue</h2>
+      <p class="app-lead"><span class="nowrap">演技に集中するための、</span><span class="nowrap">「次へ」。</span></p>
+      <p class="app-text">Bluetoothリモコンや画面タップで、曲や効果音を決めた順に進めます。マジシャン・大道芸人・ダンサー・MCなど、パフォーマーのためのアプリです。</p>
+      <p class="app-meta">無料（買い切りのProあり） ／ iOS 16以降</p>
+      <div class="actions">
+        <a class="btn" href="/onecue/">詳しく見る<span class="sr">（OneCue）</span></a><a class="btn ghost" href="https://apps.apple.com/jp/app/id6787856429" target="_blank" rel="noopener">App Storeで見る<span class="sr">（OneCue）</span></a>
       </div>
-    </div>
+    </article>
   </div>
 
-  <footer>
-    <div class="footer-links">
-      <a href="/privacy/">プライバシーポリシー</a>
-      <a href="mailto:iam@magicianminori.com">お問い合わせ</a>
+  <section class="maker" aria-label="制作者">
+    <div class="profile">
+      <p class="profile-name" lang="en">Created by MINORI</p>
+      <p class="profile-links"><a href="https://www.magicianminori.com/" target="_blank" rel="noopener">公式サイト</a></p>
     </div>
-    <p class="contact">iam@magicianminori.com</p>
-    <p class="contact">© 2026 Minori Onuki</p>
-  </footer>
+  </section>
+
+</main>
+
+<footer>
+  <a href="mailto:iam@magicianminori.com">お問い合わせ</a>
+  <a href="/magicphoto/#support">MagicPhoto サポート</a>
+  <p>プライバシーポリシー：<a href="/privacy/">MAGIC NUMBER</a><a href="https://brave-crepe-fd5.notion.site/MAGIC-PORTAL-332bf329d3d680e9856ac200fc5c3c01" target="_blank" rel="noopener">MAGIC PORTAL</a><a href="/magicphoto/privacy/">MagicPhoto</a><a href="/onecue/privacy/">OneCue</a></p>
+  <p>iam@magicianminori.com</p>
+  <p>© 2026 Minori Onuki</p>
+</footer>
 
 </body>
 </html>
