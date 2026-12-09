@@ -126,6 +126,12 @@ html,body{
 }
 .ind-dot.up  {top:28%}
 .ind-dot.down{top:62%}
+
+/* ── ホーム画面から開いたとき（縦長のiPhone）は、純正の計算機と同じ位置にする ── */
+html.fit #top-bar{padding:env(safe-area-inset-top) 16px 0}
+html.fit .top-icon{width:44px;height:44px}
+html.fit #display{padding:0 16px 19px}
+html.fit #btn-grid{gap:8px;padding:0 16px var(--gb)}
 </style>
 </head>
 <body>
@@ -214,7 +220,33 @@ async function fetchSupabaseSettings(uuid) {
 // ────────────────────────────────────────────
 // ボタンサイズ
 // ────────────────────────────────────────────
-document.documentElement.style.setProperty('--bs', 'calc((100vw - 26px - 36px) / 4)');
+// ホーム画面から開いた縦長のiPhoneでは、ボタンの下端を画面の下から62ptにそろえる。
+// 追加した時期でステータスバーの指定が違い、ページの置かれ方が2通りある:
+//   black             … ページは時計の欄の下から画面の下端まで（safe-area-inset-top は 0）
+//   black-translucent … ページは画面の上端から。下に時計の欄の高さぶん余る（safe-area-inset-top > 0）
+function fitLayout() {
+  const root = document.documentElement;
+  const fit = navigator.standalone === true
+    && window.innerHeight > window.innerWidth
+    && Math.max(screen.width, screen.height) / Math.min(screen.width, screen.height) > 2;
+  root.classList.toggle('fit', fit);
+  root.style.setProperty('--bs', fit
+    ? 'calc((100vw - 32px - 24px) / 4)'
+    : 'calc((100vw - 26px - 36px) / 4)');
+  if (!fit) return;
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)';
+  document.body.appendChild(probe);
+  const safeTop = parseFloat(getComputedStyle(probe).paddingTop) || 0;
+  probe.remove();
+  const below = safeTop > 0
+    ? Math.max(0, Math.max(screen.width, screen.height) - document.getElementById('app').getBoundingClientRect().height)
+    : 0;
+  root.style.setProperty('--gb', Math.max(0, 62 - below) + 'px');
+}
+fitLayout();
+window.addEventListener('resize', fitLayout);
+window.addEventListener('pageshow', fitLayout);
 
 // ────────────────────────────────────────────
 // ポジション設定（時計回り: 12→3→6→9）
