@@ -36,14 +36,16 @@ html,body{
 }
 .top-icon{
   width:36px;height:36px;
-  background:#121212;
-  border:1px solid #2D2D2D;
+  background:#1E1E1E;
+  border:1px solid #333;
   border-radius:50%;
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;
 }
 .top-icon svg{width:18px;height:18px}
 #top-bar .top-icon:first-child svg{width:27px;height:27px}
+/* 右上の電卓マーク（純正と同じ形。44ptの丸の中で15.5×22.5pt） */
+#top-bar .top-icon svg#calc-icon{width:36.8%;height:52.7%;overflow:visible}
 
 /* ── 表示エリア ── */
 #display{
@@ -147,16 +149,20 @@ html.fit #btn-grid{gap:8px;padding:0 16px var(--gb)}
     </svg>
   </div>
   <div class="top-icon">
-    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3"    y="3"    width="4.5" height="4.5" rx="0.8"/>
-      <rect x="9.75" y="3"    width="4.5" height="4.5" rx="0.8"/>
-      <rect x="16.5" y="3"    width="4.5" height="4.5" rx="0.8"/>
-      <rect x="3"    y="9.75" width="4.5" height="4.5" rx="0.8"/>
-      <rect x="9.75" y="9.75" width="4.5" height="4.5" rx="0.8" id="grid-center"/>
-      <rect x="16.5" y="9.75" width="4.5" height="4.5" rx="0.8"/>
-      <rect x="3"    y="16.5" width="4.5" height="4.5" rx="0.8"/>
-      <rect x="9.75" y="16.5" width="4.5" height="4.5" rx="0.8"/>
-      <rect x="16.5" y="16.5" width="4.5" height="4.5" rx="0.8"/>
+    <svg id="calc-icon" viewBox="-1 -1 48 69">
+      <rect width="46" height="67" rx="10" fill="white"/>
+      <rect x="6" y="6" width="34" height="16" rx="3" fill="#1E1E1E"/>
+      <g id="calc-dots" fill="#1E1E1E">
+        <circle cx="10.5" cy="31.5" r="4.5"/>
+        <circle cx="23" cy="31.5" r="4.5"/>
+        <circle cx="35.5" cy="31.5" r="4.5"/>
+        <circle cx="10.5" cy="44" r="4.5"/>
+        <circle cx="23" cy="44" r="4.5"/>
+        <circle cx="35.5" cy="44" r="4.5"/>
+        <circle cx="10.5" cy="56.5" r="4.5"/>
+        <circle cx="23" cy="56.5" r="4.5"/>
+        <circle cx="35.5" cy="56.5" r="4.5"/>
+      </g>
     </svg>
   </div>
 </div>
@@ -781,9 +787,9 @@ function render() {
     b.classList.toggle('hl', a && a.startsWith('op:') && a.slice(3) === S.hlOp);
   });
 
-  // グリッドアイコン中央ブロック: 即興モードでターゲット設定済みなら塗りつぶし
-  const $gc = document.getElementById('grid-center');
-  if ($gc) $gc.setAttribute('fill', (improvedMode && S.improvedTargetSet) ? 'white' : 'none');
+  // 電卓マークの丸: 即興モードでターゲット設定済みなら、9個とも消す
+  const $dots = document.getElementById('calc-dots');
+  if ($dots) $dots.style.display = (improvedMode && S.improvedTargetSet) ? 'none' : '';
 
   $pm.querySelector('.ind-dot')?.remove();
   if (S.indDir) {
