@@ -70,6 +70,8 @@ html,body{
   scrollbar-width:none;
 }
 #main-disp::-webkit-scrollbar{display:none}
+/* 長押しでコピーするので、文字の選択やコピーの吹き出しは出さない */
+#main-disp{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:opacity .12s}
 
 /* ── ボタングリッド ── */
 #btn-grid{
@@ -346,6 +348,7 @@ const S = {
   indDir       : null,
   improvedTarget    : 0,
   improvedTargetSet : false,
+  copyA: '', copyB: '',   // 仮定を変えるモード: 前半（合計）と差分。+/− と . でコピーできる
   undoStack         : [],   // バックスペース用: 演算子を押すたびに直前の状態を1件積む
 };
 
@@ -488,6 +491,7 @@ function inputDigit(d) {
       S.eqCount      = 0;
       S.dispIsTarget = false;
       S.undoStack    = [];
+      S.copyA = ''; S.copyB = '';
     }
     S.disp = d;
     S.sreset = false;
@@ -603,6 +607,8 @@ function inputEquals() {
         S.indDir   = shortfall >= 0 ? '+' : '−';
         S.revealed = 0;
         S.histExpr = trigExpr;
+        S.copyA    = fmtNum(S.total).replace(/,/g, '');
+        S.copyB    = fmtNum(Math.abs(S.frozen - S.total)).replace(/[^0-9]/g, '');
         S.phase    = 'afterFirst';
         afterEquals();
         break;
@@ -696,7 +702,7 @@ function clear() {
     disp:'0', firstVal:null, op:null, sreset:false, dispIsTarget:false,
     liveExpr:'', histExpr:'', eqCount:0, hlOp:null,
     phase:'normal', frozen:0, frozenStr:'', total:0, collOp:null,
-    revealed:0, indDir:null, undoStack:[],
+    revealed:0, indDir:null, undoStack:[], copyA:'', copyB:'',
     // 即興モード中はターゲットを保持（AC後も再利用できる）
     improvedTarget:    improvedMode ? S.improvedTarget    : 0,
     improvedTargetSet: improvedMode ? S.improvedTargetSet : false,
@@ -811,6 +817,13 @@ $grid.addEventListener('pointerdown', e => {
   if (!btn) return;
   const a = btn.dataset.a;
 
+  // 仮定を変えるモード: 最初の = のあとは、+/− で前半（合計）、. で差分をコピーする
+  //（最後の = のあと、新しい計算を始めるまで使える。その間は符号反転・小数点の代わりになる）
+  if (S.copyA && (a === 'pm' || a === 'dec')) {
+    copyText(a === 'pm' ? S.copyA : S.copyB, $main);
+    return;
+  }
+
   // 即興モードで = 長押し（800ms）: ターゲットをセット
   if (improvedMode && a === 'eq' && S.phase !== 'replacing') {
     eqLongPressTimer = setTimeout(() => {
@@ -820,7 +833,7 @@ $grid.addEventListener('pointerdown', e => {
       Object.assign(S, {
         disp:'0', firstVal:null, op:null, sreset:false, dispIsTarget:false,
         liveExpr:'', histExpr:'', eqCount:0, hlOp:null, phase:'normal',
-        frozen:0, frozenStr:'', total:0, collOp:null, revealed:0, indDir:null,
+        frozen:0, frozenStr:'', total:0, collOp:null, revealed:0, indDir:null, copyA:'', copyB:'',
         improvedTarget: target, improvedTargetSet: true,
       });
       render();
@@ -860,6 +873,61 @@ $grid.addEventListener('pointercancel', e => {
     clearTimeout(eqLongPressTimer);
     eqLongPressTimer = null;
   }
+});
+
+// ────────────────────────────────────────────
+// 表示の数字を長押し（0.5秒）: 表示中の数字をクリップボードへコピー
+// あとで純正の計算機の表示を長押しして「ペースト」すると、最後の結果だけを残せる。
+// コピーできたら、数字が一瞬だけ暗くなる（観客にはほぼ気づかれない）。
+// ────────────────────────────────────────────
+let copyTimer = null, copyFrom = null;
+
+function copyText(txt, el) {
+  copyTimer = null;
+  const done = () => {
+    el.style.opacity = '0.35';
+    setTimeout(() => { el.style.opacity = ''; }, 220);
+  };
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, txt.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done, () => { if (fallback()) done(); });
+  } else if (fallback()) {
+    done();
+  }
+}
+function cancelCopy() {
+  if (copyTimer !== null) { clearTimeout(copyTimer); copyTimer = null; }
+}
+function bindCopy(el, getText) {
+  el.addEventListener('pointerdown', e => {
+    cancelCopy();
+    copyFrom = { x: e.clientX, y: e.clientY };
+    copyTimer = setTimeout(() => copyText(getText(), el), 500);
+  });
+  el.addEventListener('pointermove', e => {
+    if (copyTimer !== null && copyFrom &&
+        Math.hypot(e.clientX - copyFrom.x, e.clientY - copyFrom.y) > 10) cancelCopy();
+  });
+  el.addEventListener('pointerup', cancelCopy);
+  el.addEventListener('pointercancel', cancelCopy);
+  el.addEventListener('contextmenu', e => e.preventDefault());
+}
+bindCopy($main, () => {
+  // 差分を入力する局面（仮定を変えるモード）では、桁が出きっていなくても差分の全桁をコピーする
+  if (getActiveCollective() && S.phase === 'replacing') {
+    return fmtNum(Math.abs(S.frozen - S.total)).replace(/[^0-9]/g, '');
+  }
+  return formatDisplay(S.disp).replace(/,/g, '');
 });
 
 // ────────────────────────────────────────────
