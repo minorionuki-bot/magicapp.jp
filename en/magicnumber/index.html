@@ -6,8 +6,8 @@
   <title>MAGIC NUMBER | Force Calculator App for Magicians (iPhone)</title>
   <meta name="description" content="A force calculator for magicians and mentalists. Lead the answer of a calculation to the number, or the date and time, that you want. With App Clip, perform on a spectator’s iPhone without them installing an app.">
   <link rel="canonical" href="https://magicapp.jp/en/magicnumber/">
-  <link rel="alternate" hreflang="en" href="https://magicapp.jp/en/magicnumber/">
   <link rel="alternate" hreflang="ja" href="https://magicapp.jp/magicnumber/">
+  <link rel="alternate" hreflang="en" href="https://magicapp.jp/en/magicnumber/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://magicapp.jp/en/magicnumber/">
   <meta property="og:title" content="MAGIC NUMBER | Force Calculator App for Magicians">
@@ -130,11 +130,20 @@
     footer a { color: var(--faint); font-size: 13px; text-decoration: none; margin: 0 20px 0 0; display: inline-block; padding: 4px 0; }
     footer a:hover { color: var(--text); }
     footer p { font-size: 12px; color: var(--faint); margin-top: 8px; }
+    /* 上の言語切り替え */
+    .lang { display: flex; justify-content: flex-end; gap: 4px; padding: 12px 0; }
+    .lang a { color: var(--faint); font-size: 12px; line-height: 1; text-decoration: none; padding: 8px 14px; border: 1px solid transparent; border-radius: 999px; }
+    .lang a[aria-current] { color: var(--text); border-color: #55555a; }
   </style>
 </head>
 <body>
 
 <main class="wrap">
+
+  <nav class="lang" aria-label="Language">
+    <a href="/magicnumber/" lang="ja" hreflang="ja">日本語</a>
+    <a href="/en/magicnumber/" lang="en" hreflang="en" aria-current="page">English</a>
+  </nav>
 
   <header class="hero">
     <img class="cover" src="/assets/magicnumber/en/cover.jpg" width="1280" height="720" alt="MAGIC NUMBER, a performance calculator app with App Clip support">
@@ -266,10 +275,28 @@
     </div>
   </section>
 
+  <nav class="others" aria-labelledby="others-title">
+    <h2 id="others-title">Other apps</h2>
+    <ul>
+      <li><a href="/en/magicportal/">
+        <img src="/assets/icons/magicportal.png" width="52" height="52" loading="lazy" alt="">
+        <span><span class="app-name">MAGIC PORTAL</span><span class="app-about">Connects your screen and real objects</span></span>
+      </a></li>
+      <li><a href="/en/magicphoto/">
+        <img src="/assets/icons/magicphoto.png" width="52" height="52" loading="lazy" alt="">
+        <span><span class="app-name">MagicPhoto</span><span class="app-about">The card changes inside the photo</span></span>
+      </a></li>
+      <li><a href="/en/onecue/">
+        <img src="/assets/icons/onecue.png" width="52" height="52" loading="lazy" alt="">
+        <span><span class="app-name">OneCue</span><span class="app-about">Show audio app for performers</span></span>
+      </a></li>
+    </ul>
+    <a class="all" href="/en/">See all apps →</a>
+  </nav>
+
 </main>
 
 <footer>
-  <a href="/magicnumber/" lang="ja" hreflang="ja">日本語</a>
   <a href="/privacy/">Privacy Policy (Japanese)</a>
   <a href="mailto:iam@magicianminori.com">Contact</a>
   <p>iam@magicianminori.com</p>

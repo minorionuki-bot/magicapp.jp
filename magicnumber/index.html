@@ -130,11 +130,20 @@
     footer a { color: var(--faint); font-size: 13px; text-decoration: none; margin: 0 20px 0 0; display: inline-block; padding: 4px 0; }
     footer a:hover { color: var(--text); }
     footer p { font-size: 12px; color: var(--faint); margin-top: 8px; }
+    /* 上の言語切り替え */
+    .lang { display: flex; justify-content: flex-end; gap: 4px; padding: 12px 0; }
+    .lang a { color: var(--faint); font-size: 12px; line-height: 1; text-decoration: none; padding: 8px 14px; border: 1px solid transparent; border-radius: 999px; }
+    .lang a[aria-current] { color: var(--text); border-color: #55555a; }
   </style>
 </head>
 <body>
 
 <main class="wrap">
+
+  <nav class="lang" aria-label="Language">
+    <a href="/magicnumber/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+    <a href="/en/magicnumber/" lang="en" hreflang="en">English</a>
+  </nav>
 
   <header class="hero">
     <img class="cover" src="/assets/magicnumber/ja/cover.jpg" width="1280" height="720" alt="MAGIC NUMBER。App Clipに対応した演技用の電卓アプリ">
@@ -290,7 +299,6 @@
 </main>
 
 <footer>
-  <a href="/en/magicnumber/" lang="en" hreflang="en">English</a>
   <a href="/privacy/">プライバシーポリシー</a>
   <a href="mailto:iam@magicianminori.com">お問い合わせ</a>
   <p>iam@magicianminori.com</p>

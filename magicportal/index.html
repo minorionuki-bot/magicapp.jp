@@ -6,6 +6,8 @@
   <title>MAGIC PORTAL｜画面と実物をつなぐマジックアプリ（iPhone）</title>
   <meta name="description" content="MAGIC PORTALは、画面の中と手元の実物をつなぐ演出のための、マジシャン向けiPhoneアプリです。">
   <link rel="canonical" href="https://magicapp.jp/magicportal/">
+  <link rel="alternate" hreflang="ja" href="https://magicapp.jp/magicportal/">
+  <link rel="alternate" hreflang="en" href="https://magicapp.jp/en/magicportal/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://magicapp.jp/magicportal/">
   <meta property="og:image" content="https://magicapp.jp/assets/magicportal/banner.jpg">
@@ -134,11 +136,20 @@
     footer a { color: var(--faint); font-size: 13px; text-decoration: none; margin: 0 20px 0 0; display: inline-block; padding: 4px 0; }
     footer a:hover { color: var(--text); }
     footer p { font-size: 12px; color: var(--faint); margin-top: 8px; }
+    /* 上の言語切り替え */
+    .lang { display: flex; justify-content: flex-end; gap: 4px; padding: 12px 0; }
+    .lang a { color: var(--faint); font-size: 12px; line-height: 1; text-decoration: none; padding: 8px 14px; border: 1px solid transparent; border-radius: 999px; }
+    .lang a[aria-current] { color: var(--text); border-color: #55555a; }
   </style>
 </head>
 <body>
 
 <main class="wrap">
+
+  <nav class="lang" aria-label="Language">
+    <a href="/magicportal/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+    <a href="/en/magicportal/" lang="en" hreflang="en">English</a>
+  </nav>
 
   <header class="hero">
     <img class="banner" src="/assets/magicportal/banner.jpg" width="1280" height="720" alt="MAGIC PORTAL　Make anything appear from your screen.">

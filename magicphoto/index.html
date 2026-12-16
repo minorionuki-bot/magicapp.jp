@@ -6,6 +6,8 @@
   <title>MagicPhoto｜写真の中でカードが変わるマジックアプリ・サポート</title>
   <meta name="description" content="MagicPhotoは、写真の中でトランプが変わるマジックを演じるための、マジシャン・パフォーマー向けアプリです。使い方とサポートもこちら。">
   <link rel="canonical" href="https://magicapp.jp/magicphoto/">
+  <link rel="alternate" hreflang="ja" href="https://magicapp.jp/magicphoto/">
+  <link rel="alternate" hreflang="en" href="https://magicapp.jp/en/magicphoto/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://magicapp.jp/magicphoto/">
   <meta property="og:title" content="MagicPhoto">
@@ -133,11 +135,20 @@
     footer a { color: var(--faint); font-size: 13px; text-decoration: none; margin: 0 20px 0 0; display: inline-block; padding: 4px 0; }
     footer a:hover { color: var(--text); }
     footer p { font-size: 12px; color: var(--faint); margin-top: 8px; }
+    /* 上の言語切り替え */
+    .lang { display: flex; justify-content: flex-end; gap: 4px; padding: 12px 0; }
+    .lang a { color: var(--faint); font-size: 12px; line-height: 1; text-decoration: none; padding: 8px 14px; border: 1px solid transparent; border-radius: 999px; }
+    .lang a[aria-current] { color: var(--text); border-color: #55555a; }
   </style>
 </head>
 <body>
 
 <main class="wrap">
+
+  <nav class="lang" aria-label="Language">
+    <a href="/magicphoto/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+    <a href="/en/magicphoto/" lang="en" hreflang="en">English</a>
+  </nav>
 
   <header class="hero">
     <div class="banner cover-logo" role="img" aria-label="MagicPhoto"><img src="/assets/icons/magicphoto.png" width="256" height="256" alt=""></div>

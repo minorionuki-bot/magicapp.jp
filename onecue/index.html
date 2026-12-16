@@ -6,6 +6,8 @@
   <title>OneCue｜パフォーマーのための本番用音響アプリ（iPhone・iPad）</title>
   <meta name="description" content="OneCueは、「次へ」だけでBGMや効果音、音量の変化を進める、マジシャン・大道芸人・ダンサー・MCなどのための音響アプリです。">
   <link rel="canonical" href="https://magicapp.jp/onecue/">
+  <link rel="alternate" hreflang="ja" href="https://magicapp.jp/onecue/">
+  <link rel="alternate" hreflang="en" href="https://magicapp.jp/en/onecue/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://magicapp.jp/onecue/">
   <meta property="og:title" content="OneCue">
@@ -135,11 +137,20 @@
     footer a { color: var(--faint); font-size: 13px; text-decoration: none; margin: 0 20px 0 0; display: inline-block; padding: 4px 0; }
     footer a:hover { color: var(--text); }
     footer p { font-size: 12px; color: var(--faint); margin-top: 8px; }
+    /* 上の言語切り替え */
+    .lang { display: flex; justify-content: flex-end; gap: 4px; padding: 12px 0; }
+    .lang a { color: var(--faint); font-size: 12px; line-height: 1; text-decoration: none; padding: 8px 14px; border: 1px solid transparent; border-radius: 999px; }
+    .lang a[aria-current] { color: var(--text); border-color: #55555a; }
   </style>
 </head>
 <body>
 
 <main class="wrap">
+
+  <nav class="lang" aria-label="Language">
+    <a href="/onecue/" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+    <a href="/en/onecue/" lang="en" hreflang="en">English</a>
+  </nav>
 
   <header class="hero">
     <img class="banner" src="/assets/onecue/ja/cover.jpg" width="1280" height="720" alt="OneCue。ショーの音源を一人で操作するアプリ">

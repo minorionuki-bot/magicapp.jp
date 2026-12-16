@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APPS for MAGICIANS | iPhone Apps for Magicians and Performers</title>
+  <meta name="description" content="iPhone apps for magicians and performers: the MAGIC NUMBER force calculator, MAGIC PORTAL, MagicPhoto, and OneCue show audio.">
+  <link rel="canonical" href="https://magicapp.jp/en/">
+  <link rel="alternate" hreflang="ja" href="https://magicapp.jp/">
+  <link rel="alternate" hreflang="en" href="https://magicapp.jp/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://magicapp.jp/en/">
+  <meta property="og:title" content="APPS for MAGICIANS by MINORI">
+  <meta property="og:description" content="iPhone apps for magicians and performers.">
+  <meta name="theme-color" content="#121212">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "MAGIC NUMBER",
+      "url": "https://magicapp.jp/en/magicnumber/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "MAGIC PORTAL",
+      "url": "https://magicapp.jp/en/magicportal/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "MagicPhoto",
+      "url": "https://magicapp.jp/en/magicphoto/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "OneCue",
+      "url": "https://magicapp.jp/en/onecue/"
+    }
+  ]
+}
+  </script>
+  <style>
+    :root { --bg: #121212; --panel: #1b1b1d; --line: #2c2c2f; --text: #f2f2f2; --title: #d2d2d4; --sub: #a1a1a6; --faint: #85858b; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, 'Helvetica Neue', 'Hiragino Sans', sans-serif; line-height: 1.65; overflow-wrap: anywhere; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    .nowrap { display: inline-block; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    header { padding: 20px 0 36px; }
+    /* サイト名：細い文字を、字間を広げて見せる */
+    h1 { color: var(--title); font-family: 'Helvetica Neue', -apple-system, sans-serif; font-weight: 200; font-size: clamp(23px, 6.4vw, 36px); line-height: 1.4; letter-spacing: .16em; text-wrap: balance; }
+    .by { color: var(--faint); font-size: 12px; letter-spacing: .4em; margin-top: 10px; }
+
+    .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: 64px; }
+    @media (max-width: 700px) { .apps { grid-template-columns: minmax(0, 1fr); } }
+    .app-card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; }
+    /* カードの上にバナー（16:9）。カードの端まで広げる */
+    .app-banner { display: block; margin: -18px -18px 16px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 17px 17px 0 0; background: #000; border-bottom: 1px solid var(--line); }
+    .app-banner img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .app-banner img.logo-only { object-fit: contain; }
+    h2 { font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .app-lead { font-size: 13px; line-height: 1.6; margin-top: 4px; }
+    .app-text { color: var(--sub); font-size: 13px; margin-top: 12px; }
+    .app-meta { color: var(--faint); font-size: 12px; margin-top: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 18px; }
+    .btn { display: inline-block; background: #fff; color: #111; border: 1px solid #fff; border-radius: 999px; padding: 7px 16px; font-size: 13px; font-weight: 500; text-decoration: none; }
+    .btn.ghost { background: transparent; color: #fff; border-color: #55555a; }
+
+    .maker { border-top: 1px solid var(--line); padding: 48px 0; }
+    .profile { max-width: 640px; }
+    .profile p { color: var(--sub); font-size: 14px; margin-top: 12px; }
+    .profile .profile-name { color: var(--text); font-size: 17px; font-weight: 500; margin: 0; }
+    .profile .profile-links { margin-top: 8px; }
+    .profile-links a { color: var(--text); margin: 0 20px 0 0; display: inline-block; padding: 4px 0; }
+
+    footer { border-top: 1px solid var(--line); padding: 40px max(20px, calc((100% - 720px) / 2)) 56px; }
+    footer a { color: var(--faint); font-size: 13px; text-decoration: none; margin: 0 20px 0 0; display: inline-block; padding: 4px 0; }
+    footer a:hover { color: #fff; }
+    footer p { font-size: 12px; color: var(--faint); margin-top: 8px; }
+    /* 上の言語切り替え */
+    .lang { display: flex; justify-content: flex-end; gap: 4px; padding: 12px 0; }
+    .lang a { color: var(--faint); font-size: 12px; line-height: 1; text-decoration: none; padding: 8px 14px; border: 1px solid transparent; border-radius: 999px; }
+    .lang a[aria-current] { color: var(--text); border-color: #55555a; }
+  </style>
+</head>
+<body>
+
+<main class="wrap">
+
+  <nav class="lang" aria-label="Language">
+    <a href="/" lang="ja" hreflang="ja">日本語</a>
+    <a href="/en/" lang="en" hreflang="en" aria-current="page">English</a>
+  </nav>
+
+  <header>
+    <h1 lang="en"><span class="nowrap">APPS</span> <span class="nowrap">for MAGICIANS</span></h1>
+    <p class="by" lang="en">by MINORI</p>
+  </header>
+
+  <div class="apps">
+    <article class="app-card">
+      <a class="app-banner" href="/en/magicnumber/" tabindex="-1" aria-hidden="true"><img src="/assets/banners/magicnumber-en.jpg" width="960" height="540" alt=""></a>
+      <h2>MAGIC NUMBER</h2>
+      <p class="app-lead">A calculator magic app for professionals</p>
+      <p class="app-text">A performance calculator that leads to the number, or the date and time, you want. On a supported spectator’s iPhone, perform without them installing an app.</p>
+      <p class="app-meta">US$29.99, one-time · iPhone, iOS 26.2 or later</p>
+      <div class="actions">
+        <a class="btn" href="/en/magicnumber/">Learn more<span class="sr"> (MAGIC NUMBER)</span></a><a class="btn ghost" href="https://apps.apple.com/app/apple-store/id6780728531?pt=128846638&amp;ct=magicappjp-en&amp;mt=8" target="_blank" rel="noopener">View on the App Store<span class="sr"> (MAGIC NUMBER)</span></a>
+      </div>
+    </article>
+    <article class="app-card">
+      <a class="app-banner" href="/en/magicportal/" tabindex="-1" aria-hidden="true"><img src="/assets/banners/magicportal.jpg" width="960" height="540" alt=""></a>
+      <h2>MAGIC PORTAL</h2>
+      <p class="app-lead">Bring items on your screen into reality.</p>
+      <p class="app-text">An app for effects that connect your screen with the real object in your hand. Use coins, cards, or images from your photos.</p>
+      <p class="app-meta">US$4.99 · iOS 17.6 or later</p>
+      <div class="actions">
+        <a class="btn" href="/en/magicportal/">Learn more<span class="sr"> (MAGIC PORTAL)</span></a><a class="btn ghost" href="https://apps.apple.com/app/apple-store/id6765619689?pt=128846638&amp;ct=magicappjp-en&amp;mt=8" target="_blank" rel="noopener">View on the App Store<span class="sr"> (MAGIC PORTAL)</span></a>
+      </div>
+    </article>
+    <article class="app-card">
+      <a class="app-banner" href="/en/magicphoto/" tabindex="-1" aria-hidden="true"><img class="logo-only" src="/assets/icons/magicphoto.png" width="256" height="256" alt=""></a>
+      <h2>MagicPhoto</h2>
+      <p class="app-lead">The card changes inside the photo.</p>
+      <p class="app-text">Photograph a spectator holding a blank card. In the saved picture, it has become the playing card you chose.</p>
+      <p class="app-meta">Free (one-time Pro upgrade) · iOS 16 or later</p>
+      <div class="actions">
+        <a class="btn" href="/en/magicphoto/">Learn more<span class="sr"> (MagicPhoto)</span></a><a class="btn ghost" href="https://apps.apple.com/app/apple-store/id6822973749?pt=128846638&amp;ct=magicappjp-en&amp;mt=8" target="_blank" rel="noopener">View on the App Store<span class="sr"> (MagicPhoto)</span></a>
+      </div>
+    </article>
+    <article class="app-card">
+      <a class="app-banner" href="/en/onecue/" tabindex="-1" aria-hidden="true"><img src="/assets/banners/onecue-en.jpg" width="960" height="540" alt=""></a>
+      <h2>OneCue</h2>
+      <p class="app-lead">Just “Next,” so you can focus on your act.</p>
+      <p class="app-text">Run songs and sound effects in order with a Bluetooth remote or a tap. For magicians, street performers, dancers, MCs, and other performers.</p>
+      <p class="app-meta">Free (one-time Pro upgrade) · iOS 16 or later</p>
+      <div class="actions">
+        <a class="btn" href="/en/onecue/">Learn more<span class="sr"> (OneCue)</span></a><a class="btn ghost" href="https://apps.apple.com/app/apple-store/id6787856429?pt=128846638&amp;ct=magicappjp-en&amp;mt=8" target="_blank" rel="noopener">View on the App Store<span class="sr"> (OneCue)</span></a>
+      </div>
+    </article>
+  </div>
+
+  <section class="maker" aria-label="Creator">
+    <div class="profile">
+      <p class="profile-name" lang="en">Created by MINORI</p>
+      <p class="profile-links"><a href="https://www.magicianminori.com/" target="_blank" rel="noopener">Official website</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <a href="mailto:iam@magicianminori.com">Contact</a>
+  <a href="/en/magicphoto/#support">MagicPhoto Support</a>
+  <p>Privacy policies (Japanese): <a href="/privacy/">MAGIC NUMBER</a><a href="https://brave-crepe-fd5.notion.site/MAGIC-PORTAL-332bf329d3d680e9856ac200fc5c3c01" target="_blank" rel="noopener">MAGIC PORTAL</a><a href="/magicphoto/privacy/">MagicPhoto</a><a href="/onecue/privacy/">OneCue</a></p>
+  <p>iam@magicianminori.com</p>
+  <p>© 2026 Minori Onuki</p>
+</footer>
+
+</body>
+</html>
