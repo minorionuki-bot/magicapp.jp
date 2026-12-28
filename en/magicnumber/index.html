@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://magicapp.jp/en/magicnumber/">
   <meta property="og:title" content="MAGIC NUMBER | Force Calculator App for Magicians">
-  <meta property="og:description" content="A calculator magic app for professionals">
+  <meta property="og:description" content="Force any number on a supported spectator’s iPhone. A calculator magic tool for magicians and mentalists.">
   <meta property="og:image" content="https://magicapp.jp/assets/magicnumber/en/cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#121212">
@@ -22,7 +22,7 @@
     "name": "MAGIC NUMBER",
     "alternateName": "MagicNumber: Force Calculator",
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "iOS 26.2 or later",
+    "operatingSystem": "iOS 17 or later",
     "url": "https://magicapp.jp/en/magicnumber/",
     "installUrl": "https://apps.apple.com/app/id6780728531",
     "offers": { "@type": "Offer", "price": "29.99", "priceCurrency": "USD" }
@@ -56,9 +56,9 @@
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     /* 冒頭：カバー画像のあとに、文字の見出しを置く */
-    .hero { padding: 32px 0 64px; }
+    .hero { padding: 20px 0 64px; }
     @media (max-width: 640px) { .hero { padding-top: 0; } }
-    .hero .cover { display: block; width: 100%; height: auto; margin: 0 0 32px; border-radius: 20px; }
+    .hero .cover { display: block; width: 100%; max-width: 500px; height: auto; margin: 0 auto 26px; border-radius: 20px; }
     /* スマホでは画面の幅いっぱいに見せる */
     @media (max-width: 640px) { .hero .cover { width: calc(100% + 40px); max-width: none; margin: 0 -20px 32px; border-radius: 0; } }
     .hero h1 { color: var(--title); font-size: clamp(22px, 5.9vw, 35px); font-weight: 500; line-height: 1.45; margin-bottom: 14px; text-wrap: balance; }
@@ -69,6 +69,20 @@
     .nowrap { display: inline-block; }
     .appstore { display: inline-block; }
     .appstore img { height: 52px; width: auto; }
+    .hero .purchase-price { color: var(--text); font-size: 22px; font-weight: 600; line-height: 1.4; margin: 0 0 12px; }
+    .hero .purchase-price span { color: var(--sub); font-size: 13px; font-weight: 400; margin-left: 8px; }
+    .hero .meta + .meta { margin-top: 4px; }
+    .hero-content { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 32px; align-items: start; }
+    .demo { margin: 0; }
+    .demo h2 { font-size: 15px; color: var(--text); margin-bottom: 10px; font-weight: 600; }
+    .demo-frame { background: #090909; border: 1px solid var(--line); border-radius: 14px; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; }
+    .demo-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .demo figcaption { margin-top: 8px; font-size: 12px; color: var(--sub); }
+    .demo figcaption a { color: var(--text); text-underline-offset: 3px; }
+    @media (max-width: 640px) {
+      .hero-content { grid-template-columns: 1fr; gap: 26px; }
+      .demo { max-width: 232px; margin: 0 auto; width: 100%; }
+    }
     .meta { font-size: 12px; color: var(--faint); margin-top: 14px; }
 
     /* 文章を主役にする欄 */
@@ -147,15 +161,28 @@
 
   <header class="hero">
     <img class="cover" src="/assets/magicnumber/en/cover.jpg" width="1280" height="720" alt="MAGIC NUMBER, a performance calculator app with App Clip support">
-    <h1><span class="nowrap">A calculator magic app</span> <span class="nowrap">for professionals</span></h1>
-    <div class="lead">
-      <p>Your audience multiplies and adds on a calculator, building up a random number. Then that completely random number matches <strong>the serial number on a banknote</strong>, or turns into <strong>the date and time of that very moment</strong>.</p>
-      <p>Use it with your own ideas and routines. It works on a spectator’s iPhone, too.</p>
+    <h1>Force any number on a borrowed iPhone.</h1>
+    <div class="hero-content">
+      <div>
+        <div class="lead">
+          <p>A calculator magic tool for magicians and mentalists.</p>
+          <p>Reveal <strong>a predicted number, a banknote serial number, or the exact date and time</strong> through a calculation on a supported spectator’s iPhone. No full app installation for the spectator.</p>
+        </div>
+        <p class="purchase-price">US$29.99<span>one-time purchase</span></p>
+        <a class="appstore" href="https://apps.apple.com/app/apple-store/id6780728531?pt=128846638&amp;ct=magicappjp-en&amp;mt=8" target="_blank" rel="noopener">
+          <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+        </a>
+        <p class="meta">Settings app: iOS 17 or later.</p>
+        <p class="meta">Spectator’s iPhone: iOS 26.2 or later with internet access. See FAQ.</p>
+      </div>
+      <figure class="demo">
+        <h2>Watch it in action</h2>
+        <div class="demo-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/4TB7FzwV1ks" title="Magic Number Pro: 30-second performance demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <figcaption>30-second demo · <a href="https://youtube.com/shorts/4TB7FzwV1ks" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
+      </figure>
     </div>
-    <a class="appstore" href="https://apps.apple.com/app/apple-store/id6780728531?pt=128846638&amp;ct=magicappjp-en&amp;mt=8" target="_blank" rel="noopener">
-      <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
-    </a>
-    <p class="meta">iPhone app · iOS 26.2 or later · US$29.99, one-time purchase</p>
   </header>
 
   <section class="showcase" aria-label="Date and time mode example">
@@ -235,7 +262,7 @@
     <div class="faq">
       <details>
         <summary>Which iPhones are supported?</summary>
-        <p>iPhone 11 or later and iPhone SE (2nd generation or later), updated to iOS 26.2 or later. iPhone X, XS, XR and earlier models are not supported. The same applies when you perform on a spectator’s iPhone.</p>
+        <p>The purchased settings app requires iOS 17 or later, as listed on the App Store. For the calculator performance, currently supported devices are iPhone 11 or later and iPhone SE (2nd generation or later), updated to iOS 26.2 or later. When performing on a spectator’s iPhone, an internet connection is also required.</p>
       </details>
       <details>
         <summary>Is the app I buy the calculator itself?</summary>
@@ -265,7 +292,8 @@
     <a class="appstore" href="https://apps.apple.com/app/apple-store/id6780728531?pt=128846638&amp;ct=magicappjp-en&amp;mt=8" target="_blank" rel="noopener">
       <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
     </a>
-    <p class="meta">iPhone app · iOS 26.2 or later · Price varies by country</p>
+    <p class="meta">Settings app: iOS 17 or later · Price varies by country</p>
+    <p class="meta" style="margin-top:4px">For spectator iPhone performance: iOS 26.2 or later with internet access.</p>
   </section>
 
   <section aria-label="Creator">
@@ -322,3 +350,4 @@
 
 </body>
 </html>
+
