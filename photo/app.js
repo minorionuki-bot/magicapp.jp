@@ -45,19 +45,23 @@ if (EN) {
 const here = (path) => new URL(path, import.meta.url).href;
 // 版の印（公開のときに index.html が app.js?v=… と付けて読む）を worker にも引き継ぐ
 const worker = new Worker(here(`./worker.js${new URL(import.meta.url).search}`), { type: 'module' });
+// 撮る前の枠を印刷カードに寄せるための照らし合わせ専用（時間がかかるので、枠を探す worker を止めないよう分ける）
+const verifyWorker = new Worker(here(`./worker.js${new URL(import.meta.url).search}`), { type: 'module' });
 let nextId = 1;
 const pending = new Map();
-worker.onmessage = (e) => {
+const onReply = (e) => {
   const p = pending.get(e.data.id);
   if (!p) return;
   pending.delete(e.data.id);
   e.data.type === 'error' ? p.reject(new Error(e.data.message)) : p.resolve(e.data);
 };
-function call(msg, transfer = [], timeout = 15000) {
+worker.onmessage = onReply;
+verifyWorker.onmessage = onReply;
+function call(msg, transfer = [], timeout = 15000, target = worker) {
   const id = nextId++;
   return new Promise((resolve, reject) => {
     pending.set(id, { resolve, reject });
-    worker.postMessage({ ...msg, id }, transfer);
+    target.postMessage({ ...msg, id }, transfer);
     // 返事が来ないまま止まらないように（裏の処理が落ちた・古い版が混ざった など）
     setTimeout(() => {
       if (pending.delete(id)) reject(new Error(`裏の処理から返事がない（${msg.type}）`));
@@ -306,6 +310,9 @@ function nextLiveSize(corners) {
 }
 
 let live = null;        // { corners: 映像に対する割合 0〜1, aspect: 映像の 幅÷高さ }
+// 絵柄の一致した印刷カードの位置（映像に対する割合）。見つかったら4秒ほど、タップと同じ手がかりとして枠を寄せる
+let printedLock = null; // { x, y, at }
+let verifying = false, lastVerify = 0;
 let lastSeen = 0;
 let detecting = false;
 const detectCanvas = new OffscreenCanvas(1, 1);
@@ -325,7 +332,27 @@ setInterval(async () => {
     const ctx = detectCanvas.getContext('2d', { willReadFrequently: true });
     ctx.drawImage(video, 0, 0, w, h);
     const data = ctx.getImageData(0, 0, w, h).data;
-    const r = await call({ type: 'detect', width: w, height: h, data, hint: currentHint() }, [data.buffer]);
+    const tap = currentHint();
+    if (tap || (printedLock && performance.now() - printedLock.at > 4000)) printedLock = null;
+    if (!tap && !verifying && performance.now() - lastVerify > 1000) {
+      verifying = true;
+      const copy = data.slice();
+      call({ type: 'verify', width: w, height: h, data: copy }, [copy.buffer], 15000, verifyWorker).then((v) => {
+        if (v.corners && v.printed) {
+          const c = v.corners.reduce((a, p) => ({ x: a.x + p.x / 4, y: a.y + p.y / 4 }), { x: 0, y: 0 });
+          printedLock = { x: c.x / w, y: c.y / h, at: performance.now() };
+        } else {
+          printedLock = null;
+        }
+      }).catch((err) => console.warn(err)).finally(() => { verifying = false; lastVerify = performance.now(); });
+    }
+    const hint = tap || (printedLock && { x: printedLock.x, y: printedLock.y });
+    const r = await call({ type: 'detect', width: w, height: h, data, hint }, [data.buffer]);
+    if (!tap && printedLock && r.corners) {
+      // カードが動いても追いかけられるよう、寄せる位置を今の枠の中心に動かす
+      const c = r.corners.reduce((a, p) => ({ x: a.x + p.x / 4, y: a.y + p.y / 4 }), { x: 0, y: 0 });
+      printedLock = { x: c.x / w, y: c.y / h, at: printedLock.at };
+    }
     liveSize = nextLiveSize(r.corners);
     if (r.corners) {
       // プレビューは内カメラだと鏡像なので、枠も左右を反転して重ねる

@@ -84,6 +84,13 @@ self.onmessage = async (e) => {
         const found = index && identifyCard(corners, frame, index);
         if (found) template(found.name);
       }
+    } else if (m.type === 'verify') {
+      // 撮る前の枠を、絵柄の一致した印刷カードに寄せるための照らし合わせ（1回0.2〜1秒かかるので、枠を探す worker とは
+      // 別の worker で、1秒おきに行う。理由は Swift 側の CameraModel.printedLock）
+      const frame = { width: m.width, height: m.height, data: m.data };
+      const index = await cardIndex();
+      const corners = index ? findCard(frame, 1, null, { photo: frame, index }) : null;
+      self.postMessage({ type: 'verify', id: m.id, corners, printed: !!corners?.printed });
     } else if (m.type === 'analyze') {
       // 撮った写真のカードを探し、印刷されたカードなら当てて消すところまで（どのカードに変えるかに関係しない部分）。
       // 演者の設定を読み直す通信と同時に進めるため、焼き込み（compose）と分けてある
@@ -93,7 +100,8 @@ self.onmessage = async (e) => {
       const { image: small, scale } = m.small
         ? { image: { width: m.small.width, height: m.small.height, data: m.small.data }, scale: m.small.scale }
         : downscale(photo, 1200);
-      const corners = findCard(small, scale, m.hint);   // hint：タップで示された位置（割合）
+      // hint：タップで示された位置（割合）。候補は絵柄と照らし合わせて選ぶ（索引が読めなければ形だけで選ぶ）
+      const corners = findCard(small, scale, m.hint, { photo, index: await cardIndex() });
       const t1 = performance.now();
       const expected = corners ? await expectedMarks(corners, photo) : null;
       const t2 = performance.now();

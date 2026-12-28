@@ -457,8 +457,9 @@ export function downscale(image, maxSide) {
 /**
  * 写真の中の白紙カードの四隅（左上・右上・右下・左下、写真の画素座標）。見つからなければ null。
  * small は長辺1200pxに縮めた画像、scale はその縮小率（small の幅 ÷ 元の幅）
+ * verify：{ photo, index } を渡すと、候補を52枚の絵柄と照らし合わせ、印刷されたカードと一致するものを選ぶ（撮った写真用。理由は Swift 側）
  */
-export function findCard(small, scale, hint = null) {
+export function findCard(small, scale, hint = null, verify = null) {
   // 部屋の照明の色と暗さを打ち消してから探す（探すための縮小画像の写しだけ。理由は Swift 側の balanceLight）
   small = balanceLight(small);
   const w = small.width, h = small.height, px = small.data;
@@ -468,6 +469,7 @@ export function findCard(small, scale, hint = null) {
   const edges = edgeMap(lum, w, h);
 
   let best = null, bestIsTapped = false;
+  const candidates = [], unshaped = [];
   const seeds = whiteBlobSeeds(small, edges);
   debugLog('white blob seeds', seeds.length);
   // hint：タップで示された「カードはここ」（写真に対する割合 0〜1）。理由は Swift 側
@@ -480,6 +482,8 @@ export function findCard(small, scale, hint = null) {
     debugLog('seed', q.map((p) => `[${Math.round(p.x / scale)},${Math.round(p.y / scale)}]`).join(' '), 'paper', ps, hinted ? '(tapped)' : '');
     // 内側が白い紙（白紙・数字札）か、縁が白い紙（絵札）。タップで示された候補は基準を緩める
     if (!ps || !(ps.inner > 0.6 || ps.rim > 0.75 || (hinted && Math.max(ps.inner, ps.rim) > 0.3))) continue;
+    // 紙を塗り広げる前の四角も、絵柄と一致すればカードとみなす（理由は Swift 側）
+    if (verify) unshaped.push({ quad: q, paper: ps.paper });
     const region = regionQuad(q, small, edges, ps.paper);
     debugLog('  region', region && { fill: region.fill, area: region.area });
     if (!region) continue;
@@ -504,7 +508,37 @@ export function findCard(small, scale, hint = null) {
     const off = Math.hypot(cx - w / 2, cy - h / 2) / (Math.hypot(w, h) / 2);
     const nearCenter = Math.exp(-Math.pow(off / 0.5, 2));
     const score = region.area * Math.pow(region.fill, 4) * likeCard * nearCenter * (tapped ? 100 : 1);
+    candidates.push({ score, quad: region.quad, paper: ps.paper });
     if (!best || score > best.score) { best = { score, quad: region.quad, paper: ps.paper }; bestIsTapped = tapped; }
+  }
+  // 印刷されたカードなら、絵柄と一致する候補を選ぶ（2026-12-28、IMG_9293・9295。理由は Swift 側）
+  if (verify && verify.index && !hintPoint) {
+    const m = 0.01 * Math.max(w, h);
+    const pool = candidates.slice().sort((a, b) => b.score - a.score).concat(unshaped.filter((u) => {
+      const a = len(sub(u.quad[1], u.quad[0])), b = len(sub(u.quad[3], u.quad[0]));
+      const aspect = Math.max(a, b) / Math.max(1, Math.min(a, b));
+      return aspect > 1.1 && aspect < 1.9 && !u.quad.some((p) => p.x < m || p.y < m || p.x > w - m || p.y > h - m);
+    }));
+    if (pool.length > 1 || (!best && pool.length)) {
+      const seen = [];
+      let matched = null;
+      for (const c of pool) {
+        if (seen.some((q) => q.every((p, i) => len(sub(p, c.quad[i])) < 6))) continue;
+        seen.push(c.quad);
+        if (seen.length > 12) break;
+        const refined = refine(c.quad, lum, w, h, c.paper);
+        for (const q of [refined, c.quad]) {
+          if (!q) continue;
+          const sc = quickScore(orientedFull(q, scale, w, h), verify.photo, verify.index);
+          debugLog('verify', q.map((p) => `[${Math.round(p.x / scale)},${Math.round(p.y / scale)}]`).join(' '), 'match', sc);
+          if (sc > 0.45 && (!matched || sc > matched.score)) matched = { score: sc, quad: q, paper: c.paper };
+        }
+      }
+      // 白紙のカードを手に持ち、背景に印刷されたカードが写っているときは選ばない（IMG_6815。理由は Swift 側）
+      if (matched && (!best || shapeScore(matched.quad, w, h) / Math.max(shapeScore(best.quad, w, h), 1) > 0.25)) {
+        best = { score: 0, quad: matched.quad, paper: matched.paper, printed: true };
+      }
+    }
   }
   // 絵札は紙が縁の細い輪だけなので、塗り広げても四角が埋まらない。タップの近くで白い縁が四角く続いていたら
   // その四角を使う。タップがなく何も見つからないときは、画面の真ん中をタップしたものとして探す（理由は Swift 側）
@@ -520,12 +554,8 @@ export function findCard(small, scale, hint = null) {
   }
   if (!best) return null;
 
-  const fine = refine(best.quad, lum, w, h, best.paper) || best.quad;
-  let corners = fine.map((p) => mul(p, 1 / scale));
-  // 縦長のカードとして扱う（短い辺が上）
-  if (len(sub(corners[1], corners[0])) > len(sub(corners[3], corners[0]))) {
-    corners = [corners[1], corners[2], corners[3], corners[0]];
-  }
+  const corners = orientedFull(refine(best.quad, lum, w, h, best.paper) || best.quad, scale, w, h);
+  if (best.printed) corners.printed = true;   // 絵柄の一致で選んだ（撮る前の枠を、そのカードに寄せるため）
   return corners;
 }
 
@@ -654,7 +684,14 @@ function whiteBlobSeeds(small, edges) {
     if (mx > 120 && (mx - mn) / mx < 0.22) mask[i] = 1;
   }
   const seeds = [];
-  for (const blob of regions(mask, w, h, Math.floor(w * h / 250))) {
+  // 白いケーブルなどが細くつながった塊は、つながりを切ったもの（オープニング）からも候補を作る。
+  // 大きさは白い画素の数ではなく囲む長方形で見る（マークの大きいカード。理由は Swift 側、IMG_9295）
+  const opened = mask.slice();
+  const cut = Math.max(2, Math.floor(Math.max(w, h) / 400));
+  erode(opened, w, h, cut);
+  dilate(opened, w, h, cut);
+  const minArea = Math.floor(w * h / 1000);
+  for (const blob of regions(mask, w, h, minArea).concat(regions(opened, w, h, minArea))) {
     const pts = blob.map((i) => ({ x: (i % w) + 0.5, y: ((i / w) | 0) + 0.5 }));
     const rect = minAreaRect(pts);
     if (!rect) continue;
@@ -662,10 +699,60 @@ function whiteBlobSeeds(small, edges) {
     const short = Math.min(a, b), long = Math.max(a, b);
     debugLog('blob', blob.length, 'short', short.toFixed(1), 'long', long.toFixed(1), 'fill', (blob.length / (short * long)).toFixed(3));
     // 候補を絞るための目安。指や強い影で欠けると 0.65 くらいまで下がるので緩めにとる（理由は Swift 側）
-    if (short <= 8 || long / short >= 2 || filledArea(blob, w) / (short * long) <= 0.5) continue;
+    if (short <= 8 || long / short >= 2 || short * long <= w * h / 250) continue;
+    // マークが縁まで届くと穴が埋まらないので、外形（凸包）が長方形をほぼ埋めていれば候補にする（理由は Swift 側）
+    if (filledArea(blob, w) / (short * long) <= 0.5 && hullArea(pts) / (short * long) <= 0.85) continue;
     seeds.push(rect);
   }
   return seeds;
+}
+
+/** 点の集まりの凸包の面積 */
+function hullArea(pts) {
+  const hull = convexHull(pts);
+  if (hull.length <= 2) return 0;
+  let a = 0;
+  for (let i = 0; i < hull.length; i++) a += cross(hull[i], hull[(i + 1) % hull.length]);
+  return Math.abs(a) / 2;
+}
+
+/** 形だけで見たカードらしさ（大きさ × 縦横比 × 真ん中への近さ）。絵柄の一致した候補と比べるとき用（理由は Swift 側） */
+function shapeScore(q, w, h) {
+  const [tl, tr, br, bl] = q;
+  const a = (len(sub(tr, tl)) + len(sub(br, bl))) / 2, b = (len(sub(bl, tl)) + len(sub(br, tr))) / 2;
+  const aspect = Math.max(a, b) / Math.max(1, Math.min(a, b));
+  const cx = q.reduce((s, p) => s + p.x, 0) / 4, cy = q.reduce((s, p) => s + p.y, 0) / 4;
+  const off = Math.hypot(cx - w / 2, cy - h / 2) / (Math.hypot(w, h) / 2);
+  return a * b * Math.exp(-Math.pow((aspect - 1.4) / 0.2, 2)) * Math.exp(-Math.pow(off / 0.5, 2));
+}
+
+/**
+ * 縮小画像の四隅を元の写真の座標に戻し、縦長のカードとして並べ直す（短い辺が上）。
+ * 縦横は、斜めに見ていることを考えに入れた本当の縦横比で決め、上下は写真の上に近い短い辺を上にする（理由は Swift 側、IMG_9305）
+ */
+function orientedFull(q, scale, w, h) {
+  let c = q;
+  const ta = trueAspect(q, w, h);
+  if ((ta ?? len(sub(c[1], c[0])) / Math.max(len(sub(c[3], c[0])), 1)) > 1) c = [c[1], c[2], c[3], c[0]];
+  if ((c[2].y + c[3].y) / 2 < (c[0].y + c[1].y) / 2) c = [c[2], c[3], c[0], c[1]];
+  return c.map((p) => mul(p, 1 / scale));
+}
+
+/** 写った四角から、元の長方形の「上の辺 ÷ 左の辺」を求める（Zhang & He, 2006。理由と焦点距離は Swift 側の trueAspect） */
+function trueAspect(q, w, h) {
+  const v = (p) => [p.x - w / 2, p.y - h / 2, 1];
+  const cr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const dt = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const [m1, m2, m4, m3] = q.map(v);   // 左上・右上・右下・左下
+  const d2 = dt(cr(m2, m4), m3), d3 = dt(cr(m3, m4), m2);
+  if (Math.abs(d2) < 1e-9 || Math.abs(d3) < 1e-9) return null;
+  const k2 = dt(cr(m1, m4), m3) / d2, k3 = dt(cr(m1, m4), m2) / d3;
+  const n2 = m2.map((x, i) => k2 * x - m1[i]), n3 = m3.map((x, i) => k3 * x - m1[i]);
+  const f = 0.6 * Math.hypot(w, h);
+  const a = (n2[0] ** 2 + n2[1] ** 2) / (f * f) + n2[2] ** 2, b = (n3[0] ** 2 + n3[1] ** 2) / (f * f) + n3[2] ** 2;
+  if (!(a > 0 && b > 0)) return null;
+  const r = Math.sqrt(a / b);
+  return Number.isFinite(r) ? r : null;
 }
 
 function quadPoint(q, u, v) {
@@ -1093,6 +1180,35 @@ function rectifiedInk(quad, photo, w, h) {
   const obs = new Float32Array(w * h);
   for (let i = 0; i < w * h; i++) obs[i] = Math.max(0, Math.min(1, 1 - lum[i] / Math.max(paper[i], 1e-4)));
   return obs;
+}
+
+/** 候補が印刷されたカードかを確かめる（カード探しの候補選び用）。いちばん似ている素材との相関（0.45超でカード） */
+function quickScore(quad, photo, index) {
+  let best = -1;
+  // 縦横を取り違えていても確かめられるよう、90度回した並びでも見る
+  for (const q of [quad, [quad[1], quad[2], quad[3], quad[0]]]) {
+    const obs = rectifiedInk(q, photo, MATCH_W, MATCH_H);
+    if (!obs) continue;
+    const small = shrinkToIndex(obs, index);
+    for (const card of index.cards) {
+      card.reversed ??= card.ink.slice().reverse();
+      best = Math.max(best, nccArrays(small, card.ink), nccArrays(small, card.reversed));
+    }
+  }
+  return best;
+}
+
+function shrinkToIndex(obs, index) {
+  const f = MATCH_W / index.w;
+  const small = new Float32Array(index.w * index.h);
+  for (let y = 0; y < index.h; y++) {
+    for (let x = 0; x < index.w; x++) {
+      let s = 0;
+      for (let dy = 0; dy < f; dy++) for (let dx = 0; dx < f; dx++) s += obs[(y * f + dy) * MATCH_W + x * f + dx];
+      small[y * index.w + x] = s / (f * f);
+    }
+  }
+  return small;
 }
 
 /** どのカードかを当てる。当てられなければ null（理由と基準は Swift 側） */
