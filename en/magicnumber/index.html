@@ -153,6 +153,19 @@
 <script src="/assets/website-analytics.js?v=1" defer></script>
 <link rel="stylesheet" href="/en/store.css">
 <script defer src="/en/store.js"></script>
+<style>
+  #try-number {text-align:left}
+  #try-number h2 {color:#fafafa; margin-bottom:12px}
+  #try-number p {max-width:64ch}
+  #try-number a {color:white;text-underline-offset:3px}
+  .trial-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+  .trial-grid article {padding:20px;background:#f4f4f5;border-radius:16px;display:flex;flex-direction:column;align-items:flex-start}
+  .trial-grid article h3 {font-size:21px;color:#18181b;line-height:1.25;margin-bottom:10px}
+  #try-number .trial-grid p {color:#414145;margin:0 0 18px}
+  .trial-grid img {margin-top:auto;width:min(100%,235px);height:auto;display:block}
+  #try-number .trial-note {margin-top:12px;font-size:14px;color:#bcbcc3}
+  @media(max-width:660px){.trial-grid {grid-template-columns:1fr}.trial-grid article {padding:16px}}
+</style>
 </head>
 <body>
 
@@ -180,7 +193,7 @@
         <p class="meta">Settings app: iOS 17 or later.</p>
         <p class="meta">Performance: supported iPhone with iOS 26.2+. A borrowed iPhone also needs internet access. <a href="#faq-title">Check compatibility</a></p>
       </div>
-      <figure class="demo">
+      <figure class="demo" id="performance-demo">
         <h2>Watch it in action</h2>
         <div class="demo-frame">
           <iframe src="https://www.youtube-nocookie.com/embed/4TB7FzwV1ks" title="Magic Number Pro: 30-second performance demo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -189,6 +202,26 @@
       </figure>
     </div>
   </header>
+
+  <section id="try-number" aria-labelledby="try-title">
+    <h2 id="try-title">Try Magic Number on your iPhone</h2>
+    <p>Scan either QR code with the iPhone Camera and open the App Clip. Try any calculation, then add another number and see what happens.</p>
+    <p class="trial-note">Use a supported iPhone running iOS 26.2 or later with internet access and without Magic Number installed.</p>
+    <p class="trial-note">On your iPhone now? Tapping a link in Safari won’t open the App Clip directly. <a href="#performance-demo">Watch the 30-second demo</a> or display this page on another screen to scan a code.</p>
+    <div class="trial-grid">
+      <article>
+        <h3>Number Demo</h3>
+        <p>The result is always 1,000 in this demo.</p>
+        <img width="752" height="752" src="/en/magicnumber/number-demo.png" alt="Scan with the iPhone Camera to try the Number Demo">
+      </article>
+      <article>
+        <h3>Date &amp; Time Demo</h3>
+        <p>This demo shows the month, day, hour and minute from one minute before you tap equals.</p>
+        <img width="752" height="752" src="/en/magicnumber/date-time-demo.png" alt="Scan with the iPhone Camera to try the Date and Time Demo">
+      </article>
+    </div>
+    <p>In Magic Number Pro, you can customise the number or date and time for your performance.</p>
+  </section>
 
   <section class="showcase" aria-label="Date and time mode example">
     <figure>
