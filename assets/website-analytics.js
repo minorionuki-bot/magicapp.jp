@@ -4,7 +4,13 @@
   const id = "G-NN7X2KSC9T";
   const key = "magicapp_website_analytics_v1";
   const days = 180;
-  const paths = new Set(["/","/en/","/magicnumber/","/en/magicnumber/","/magicphoto/","/en/magicphoto/","/magicportal/","/en/magicportal/","/onecue/","/en/onecue/","/en/guides/","/en/guides/solo-magic-show-music/","/en/guides/choose-calculator-magic-app/"]);
+  const paths = new Set(["/","/en/","/magicnumber/","/en/magicnumber/","/magicphoto/","/en/magicphoto/","/magicportal/","/en/magicportal/","/onecue/","/en/onecue/","/en/guides/","/en/guides/solo-magic-show-music/","/en/guides/choose-calculator-magic-app/",
+    "/en/guides/bluetooth-remote-show-audio/",
+    "/en/guides/magic-photo-souvenir/",
+    "/en/guides/phone-to-object-magic/",
+    "/en/guides/walk-on-music-sound-cues/",
+    "/en/guides/why-i-built-onecue/",
+    "/en/guides/calculator-magic-for-close-up-and-stage/"]);
   const path = location.pathname.replace(/index\.html$/,"").replace(/\/?$/,"/");
   if (!paths.has(path) || !["magicapp.jp","www.magicapp.jp"].includes(location.hostname)) return;
   const apps = {"6780728531":"magic_number","6787856429":"onecue","6822973749":"magic_photo","6765619689":"magic_portal"};
