@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OneCue | Show Audio App for Solo Performers (iPhone and iPad)</title>
-  <meta name="description" content="OneCue runs your music, sound effects and volume changes with just “Next.” A show audio app for magicians, street performers, dancers, MCs and more.">
+  <title>OneCue | Sound Cue App for Solo Performers on iPhone &amp; iPad</title>
+  <meta name="description" content="Run music and sound effects on your own with one button or a screen tap. Try OneCue free on iPhone or iPad with one cue sheet and up to 15 actions.">
   <link rel="canonical" href="https://magicapp.jp/en/onecue/">
   <link rel="alternate" hreflang="ja" href="https://magicapp.jp/onecue/">
   <link rel="alternate" hreflang="en" href="https://magicapp.jp/en/onecue/">
@@ -146,6 +146,15 @@
 <script src="/assets/website-analytics.js?v=1" defer></script>
 <link rel="stylesheet" href="/en/store.css">
 <script defer src="/en/store.js"></script>
+<style>
+  .cue-link {display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+  #first-show {scroll-margin-top:12px}
+  .cue-steps {margin:18px 0 12px;padding:0;list-style:none;counter-reset:step}
+  .cue-steps li {counter-increment:step;display:grid;grid-template-columns:2em 1fr;align-items:baseline;border-top:1px solid var(--line);padding:13px 0}
+  .cue-steps li::before {content:counter(step,decimal-leading-zero);font-variant-numeric:tabular-nums;color:var(--head);font-size:14px}
+  .cue-steps strong {display:block;color:var(--text);font-weight:600}
+  .mg-related a {display:flex;align-items:center;min-height:44px;margin:0}
+</style>
 </head>
 <body>
 
@@ -159,16 +168,31 @@
 
   <header class="hero">
     <img class="banner" src="/assets/onecue/en/cover.jpg" width="1280" height="720" alt="OneCue, an app for running your show audio on your own">
-    <h1>Let the music follow your performance.</h1>
-    <p class="lead">Start the entrance music, lower it for a speech and raise it again as the audience applauds. Advance with a tap or a compatible Bluetooth remote. Bring your own audio files.</p>
+    <h1>Run your show audio with one button.</h1>
+    <p class="lead">No sound operator? Cue music and sound effects with a screen tap or the Next button on a compatible Bluetooth remote.</p>
     <a class="appstore" href="https://apps.apple.com/app/apple-store/id6787856429?pt=128846638&amp;ct=magicappjp-en&amp;mt=8" target="_blank" rel="noopener">
       <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
     </a>
-    <p class="meta">Free for one cue sheet with up to 15 actions · Pro US$17.99 (one-time purchase)<br>iPhone or iPad · iOS/iPadOS 16+</p>
+    <p class="meta">Free: 1 cue sheet, up to 15 actions<br>Pro: US$17.99 one-time purchase<br>iPhone or iPad · iOS/iPadOS 16+</p>
+    <p><a class="inpage cue-link" href="#first-show">Try a four-step walk-on ↓</a></p>
   </header>
 
+  <section id="first-show" aria-labelledby="walk-title">
+    <h2 id="walk-title">Try a walk-on with one song</h2>
+    <p>Import a track you own from Files. Put these four actions on your free cue sheet, then tap the screen or press Next at each moment.</p>
+    <ol class="cue-steps">
+      <li><p><strong>You walk on</strong>Start your entrance music.</p></li>
+      <li><p><strong>You start speaking</strong>Lower the music so your voice carries.</p></li>
+      <li><p><strong>The audience applauds</strong>Bring the music back up.</p></li>
+      <li><p><strong>The next act is ready</strong>Stop the music.</p></li>
+    </ol>
+    <p>If the applause lasts longer, wait until it dies down before you stop the music.</p>
+    <a class="inpage cue-link" href="/en/guides/walk-on-music-sound-cues/">Read the walk-on guide →</a>
+  </section>
+
   <section aria-labelledby="about-title">
-    <h2 id="about-title">Your act and your sound, on your own.</h2>
+    <h2 id="about-title">Sound cues for solo performers</h2>
+    <p style="margin-bottom:22px">A street performer can wait for a crowd to gather. A ventriloquist or puppeteer can let a laugh finish before a sound effect. An MC at a small event can start the next speaker’s music as they step onstage.</p>
     <div class="features">
       <div class="feature">
         <h3>Sound effects over your music</h3>
@@ -212,7 +236,7 @@
       </details>
       <details>
         <summary>Is a Bluetooth remote required?</summary>
-        <p>No. You can also tap the screen. A remote lets you touch your phone less.</p>
+        <p>No. You can tap the screen. For remote control, choose a Bluetooth remote that sends the media “Next Track” command. Test it with your device before the show.</p>
       </details>
       <details>
         <summary>Which devices work, and do I need internet?</summary>
@@ -222,14 +246,22 @@
   </section>
 
   <section aria-label="Price and download">
+    <h2>When do you need Pro?</h2>
     <ul class="faq plans">
-      <li><h3>Free</h3><p>One cue sheet with up to 15 actions.</p></li>
-      <li><h3>OneCue Pro (US$17.99, one-time purchase)</h3><p>Unlimited cue sheets and actions, plus iCloud sync between iPhone and iPad.</p></li>
+      <li><h3>Free</h3><p>One cue sheet with up to 15 actions. The whole walk-on above fits in the free version.</p></li>
+      <li><h3>OneCue Pro (US$17.99, one-time purchase)</h3><p>Keep a separate cue sheet for each show or go beyond 15 actions. Pro includes unlimited sheets and actions, plus iCloud sync between iPhone and iPad.</p></li>
     </ul>
     <a class="appstore" href="https://apps.apple.com/app/apple-store/id6787856429?pt=128846638&amp;ct=magicappjp-en&amp;mt=8" target="_blank" rel="noopener">
       <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
     </a>
     <p class="meta">For iPhone and iPad · iOS/iPadOS 16 or later</p>
+  </section>
+
+  <section class="mg-related" aria-label="OneCue guides">
+    <h2>More about OneCue</h2>
+    <a href="/en/guides/bluetooth-remote-show-audio/">Choose a compatible Bluetooth remote →</a>
+    <a href="/en/guides/solo-magic-show-music/">Plan music and effects for a solo magic show →</a>
+    <a href="/en/guides/why-i-built-onecue/">Why a solo performer built OneCue →</a>
   </section>
 
   <nav class="others" aria-labelledby="others-title">
@@ -251,7 +283,7 @@
     <a class="all" href="/en/">See all apps →</a>
   </nav>
 
-<section class="mg-related" aria-label="Related guide"><h2>Performance guide</h2><a href="/en/guides/solo-magic-show-music/">How to Run Music and Sound Effects for a Solo Magic Show →</a></section>
+
 </main>
 
 <footer>
